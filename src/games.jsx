@@ -49,7 +49,7 @@ function pickPool(deck, progress, settings) {
     );
     return [...f, ...extra.slice(0, 6 - f.length)];
   }
-  return deckItems(deck, progress.favs || {});
+  return deckItems(deck, progress.favs || {}, progress.custom || []);
 }
 
 // ---------- Match the pairs ----------

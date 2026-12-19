@@ -864,8 +864,9 @@ export function searchItems(q, limit = 20) {
   return allItems.filter((i) => [i.de, i.en, i.ml].some((t) => t.toLowerCase().includes(n))).slice(0, limit);
 }
 
-export function deckItems(deck, favs = {}) {
-  if (deck === 'favs') return allItems.filter((i) => favs[i.id]);
+export function deckItems(deck, favs = {}, custom = []) {
+  if (deck === 'mine') return custom;
+  if (deck === 'favs') return [...custom, ...allItems].filter((i) => favs[i.id]);
   if (!deck || deck === 'all') return allItems;
   const s = scenarioById[deck];
   return s ? [...s.phrases, ...s.words] : allItems;

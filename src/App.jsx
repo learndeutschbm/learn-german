@@ -6,6 +6,9 @@ import { InstallButton, InstallCard } from './install.jsx';
 import { ShareHost, share, appUrl } from './share.jsx';
 import { Onboarding, ProfileEditor, SearchBox, SearchResults, TodayCard, ShareCard, Saved, ListenRepeat, MemoryGuide, myTopicIds } from './extras.jsx';
 import { MatchGame, GapGame, fadingCount } from './games.jsx';
+import { Course, Unit, LevelTest, CourseCard } from './course.jsx';
+import { NumbersTrainer } from './numbers.jsx';
+import { MyPhrases } from './mine.jsx';
 import { LevelBar, StreakWarning, Celebration, useAppBadge, ReminderCard, ThemeToggle, AppearanceCard } from './motivation.jsx';
 import { todayStr, dayIndex, shuffle, sample, greeting, stopSpeaking, germanVoices, ttsSupported, srSupported } from './lib.js';
 
@@ -50,9 +53,20 @@ function Shell() {
   else if (parts[0] === 'match') page = <MatchGame key={route} deck={parts[1] || 'all'} />;
   else if (parts[0] === 'gap') page = <GapGame key={route} deck={parts[1] || 'all'} />;
   else if (parts[0] === 'boost') page = <MatchGame key={route} deck="boost" />;
+  else if (parts[0] === 'course') page = <Course />;
+  else if (parts[0] === 'unit') page = <Unit key={route} id={parts[1]} />;
+  else if (parts[0] === 'test') page = <LevelTest key={route} level={parts[1]} />;
+  else if (parts[0] === 'numbers') page = <NumbersTrainer />;
+  else if (parts[0] === 'mine') page = <MyPhrases />;
   else page = <Home />;
 
-  const tab = ['practice', 'cards', 'quiz', 'listen', 'saved', 'match', 'gap', 'boost'].includes(parts[0]) ? 'practice' : parts[0] === 'settings' ? 'settings' : 'learn';
+  const tab = ['practice', 'cards', 'quiz', 'listen', 'saved', 'match', 'gap', 'boost', 'mine'].includes(parts[0])
+    ? 'practice'
+    : ['course', 'unit', 'test', 'numbers'].includes(parts[0])
+    ? 'course'
+    : parts[0] === 'settings'
+    ? 'settings'
+    : 'learn';
 
   return (
     <div className="app">
@@ -74,6 +88,9 @@ function Shell() {
       <nav className="tabbar">
         <a href="#/" className={tab === 'learn' ? 'on' : ''}>
           <span>📚</span>Learn<small>പഠിക്കാം</small>
+        </a>
+        <a href="#/course" className={tab === 'course' ? 'on' : ''}>
+          <span>🎓</span>Course<small>കോഴ്സ്</small>
         </a>
         <a href="#/practice" className={tab === 'practice' ? 'on' : ''}>
           <span>🧠</span>Practice<small>പരിശീലനം</small>
@@ -143,6 +160,7 @@ function Home() {
       ) : (
       <>
       <StreakWarning />
+      <CourseCard />
       <a className="card boost-card" href="#/boost">
         <span className="boost-emoji">⚡</span>
         <div className="grow">
@@ -298,7 +316,7 @@ function Practice() {
   const { progress } = useStore();
   const [deck, setDeck] = useState('all');
   const today = todayStr();
-  const items = deckItems(deck, progress.favs || {});
+  const items = deckItems(deck, progress.favs || {}, progress.custom || []);
   const savedCount = Object.keys(progress.favs || {}).length;
   const due = items.filter((i) => progress.srs[i.id] && progress.srs[i.id].due <= today).length;
   const fresh = items.filter((i) => !progress.srs[i.id]).length;
@@ -318,6 +336,7 @@ function Practice() {
         <select value={deck} onChange={(e) => setDeck(e.target.value)}>
           <option value="all">All topics</option>
           <option value="favs">⭐ My saved ({savedCount})</option>
+          <option value="mine">✍️ My phrases ({(progress.custom || []).length})</option>
           {scenarios.map((s) => (
             <option key={s.id} value={s.id}>
               {s.emoji} {s.en} — {s.de}
@@ -369,6 +388,20 @@ function Practice() {
           <Trans en="Hands-free: great on the train or in your break." ml="കൈ ഉപയോഗിക്കാതെ: ട്രെയിനിലോ ബ്രേക്കിലോ പരിശീലിക്കാം." className="small" />
         </div>
       </a>
+      <a className="card mode" href="#/mine">
+        <div className="mode-emoji">✍️</div>
+        <div className="grow">
+          <h3>My phrases</h3>
+          <Trans en="Add sentences you hear at work — they become flashcards too." ml="ജോലിസ്ഥലത്ത് കേൾക്കുന്ന വാക്യങ്ങൾ ചേർക്കൂ — അവയും ഫ്ലാഷ്‌കാർഡുകളാകും." className="small" />
+        </div>
+      </a>
+      <a className="card mode" href="#/numbers">
+        <div className="mode-emoji">🔢</div>
+        <div className="grow">
+          <h3>Numbers & clock</h3>
+          <Trans en="Hear numbers and part numbers, learn German clock times." ml="നമ്പറുകൾ കേട്ട് മനസ്സിലാക്കാനും ജർമ്മൻ സമയം പറയാനും." className="small" />
+        </div>
+      </a>
       <a className="card mode" href="#/saved">
         <div className="mode-emoji">⭐</div>
         <div className="grow">
@@ -408,7 +441,7 @@ function Flashcards({ deck }) {
   const { progress, review, say, settings } = useStore();
   const mine = myTopicIds(settings);
   const items = useMemo(() => {
-    const list = deckItems(deck, progress.favs || {});
+    const list = deckItems(deck, progress.favs || {}, progress.custom || []);
     if (deck !== 'all' || !mine.length) return list;
     const rank = (i) => (mine.includes(i.scenario) ? mine.indexOf(i.scenario) : 99);
     return [...list].sort((a, b) => rank(a) - rank(b));
@@ -526,7 +559,7 @@ function makeQuestions(items) {
 
 function Quiz({ deck }) {
   const { say, recordPractice, progress } = useStore();
-  const items = deckItems(deck, progress.favs || {});
+  const items = deckItems(deck, progress.favs || {}, progress.custom || []);
   const [qs, setQs] = useState(() => makeQuestions(items));
   const [n, setN] = useState(0);
   const [picked, setPicked] = useState(null);

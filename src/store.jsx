@@ -10,6 +10,9 @@ const defaultProgress = {
   learned: {},
   favs: {},
   srs: {},
+  units: {},
+  tests: {},
+  custom: [],
   streak: { last: '', count: 0, best: 0 },
   daily: { date: '', count: 0 },
   xp: 0,
@@ -75,9 +78,29 @@ export function StoreProvider({ children }) {
     });
   }, []);
 
+  const setUnitScore = useCallback((id, score) => {
+    setProgress((p) => {
+      const units = { ...(p.units || {}) };
+      units[id] = Math.max(units[id] || 0, score);
+      return bumpActivity({ ...p, units });
+    });
+  }, []);
+
+  const setTestScore = useCallback((level, pct) => {
+    setProgress((p) => ({ ...p, tests: { ...(p.tests || {}), [level]: Math.max((p.tests || {})[level] || 0, pct) } }));
+  }, []);
+
+  const addCustom = useCallback((item) => {
+    setProgress((p) => bumpActivity({ ...p, custom: [{ ...item, id: `mine-${Date.now()}`, kind: 'phrase', scenario: 'mine' }, ...(p.custom || [])] }));
+  }, []);
+
+  const removeCustom = useCallback((id) => {
+    setProgress((p) => ({ ...p, custom: (p.custom || []).filter((c) => c.id !== id) }));
+  }, []);
+
   const recordPractice = useCallback(() => setProgress((p) => bumpActivity(p)), []);
 
-  const resetProgress = useCallback(() => setProgress((p) => ({ ...defaultProgress, favs: p.favs || {} })), []);
+  const resetProgress = useCallback(() => setProgress((p) => ({ ...defaultProgress, favs: p.favs || {}, custom: p.custom || [] })), []);
 
   const say = useCallback(
     (text, opts = {}) => speak(text, { rate: settings.rate, voiceName: settings.voice, ...opts }),
@@ -85,8 +108,8 @@ export function StoreProvider({ children }) {
   );
 
   const value = useMemo(
-    () => ({ settings, setSettings, progress, toggleLearned, toggleFav, review, recordPractice, resetProgress, say }),
-    [settings, setSettings, progress, toggleLearned, toggleFav, review, recordPractice, resetProgress, say]
+    () => ({ settings, setSettings, progress, toggleLearned, toggleFav, review, recordPractice, resetProgress, say, setUnitScore, setTestScore, addCustom, removeCustom }),
+    [settings, setSettings, progress, toggleLearned, toggleFav, review, recordPractice, resetProgress, say, setUnitScore, setTestScore, addCustom, removeCustom]
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

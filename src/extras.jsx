@@ -187,7 +187,7 @@ export function ShareCard() {
 // ---------- Saved ----------
 export function Saved() {
   const { progress } = useStore();
-  const items = deckItems('favs', progress.favs || {});
+  const items = deckItems('favs', progress.favs || {}, progress.custom || []);
   const phrases = items.filter((i) => i.kind === 'phrase');
   const words = items.filter((i) => i.kind === 'word');
   return (
@@ -223,7 +223,7 @@ export function Saved() {
 // ---------- Hands-free listen & repeat ----------
 export function ListenRepeat({ deck }) {
   const { progress, settings, recordPractice } = useStore();
-  const items = deckItems(deck, progress.favs || {}).filter((i) => !i.de.includes('…'));
+  const items = deckItems(deck, progress.favs || {}, progress.custom || []).filter((i) => !i.de.includes('…'));
   const [running, setRunning] = useState(false);
   const [idx, setIdx] = useState(0);
   const [phase, setPhase] = useState('');

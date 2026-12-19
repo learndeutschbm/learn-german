@@ -20,8 +20,8 @@ export async function share({ title = 'Deutsch Daily', text, url = appUrl() }) {
 
 export function sharePhrase(item) {
   return share({
-    text: `🇩🇪 ${item.de}\n🇬🇧 ${item.en}\n🇮🇳 ${item.ml}\n\nLearn everyday German with English & Malayalam 👇`,
-    url: appUrl(`/lesson/${item.scenario}`),
+    text: `🇩🇪 ${item.de}${item.en ? `\n🇬🇧 ${item.en}` : ''}${item.ml ? `\n🇮🇳 ${item.ml}` : ''}\n\nLearn everyday German with English & Malayalam 👇`,
+    url: item.scenario === 'mine' ? appUrl() : appUrl(`/lesson/${item.scenario}`),
   });
 }
 
