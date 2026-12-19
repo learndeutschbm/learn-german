@@ -2,6 +2,14 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import './styles.css';
+import { applyTheme } from './theme.js';
+
+// Apply the saved theme before the first paint (no white flash at night).
+try {
+  applyTheme(JSON.parse(localStorage.getItem('dd.settings.v1') || '{}'));
+} catch {
+  applyTheme();
+}
 
 // Catch the browser's install prompt as early as possible so the
 // in-app "Install app" button can show it later.

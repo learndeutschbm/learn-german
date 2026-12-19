@@ -5,7 +5,8 @@ import { PhraseCard, WordRow, DialogueView, ProgressBar, PlayButtons, GermanWord
 import { InstallButton, InstallCard } from './install.jsx';
 import { ShareHost, share, appUrl } from './share.jsx';
 import { Onboarding, ProfileEditor, SearchBox, SearchResults, TodayCard, ShareCard, Saved, ListenRepeat, MemoryGuide, myTopicIds } from './extras.jsx';
-import { Trick } from './components.jsx';
+import { MatchGame, GapGame, fadingCount } from './games.jsx';
+import { LevelBar, StreakWarning, Celebration, useAppBadge, ReminderCard, ThemeToggle, AppearanceCard } from './motivation.jsx';
 import { todayStr, dayIndex, shuffle, sample, greeting, stopSpeaking, germanVoices, ttsSupported, srSupported } from './lib.js';
 
 // ---------- tiny hash router ----------
@@ -35,6 +36,7 @@ export default function App() {
 
 function Shell() {
   const route = useRoute();
+  useAppBadge();
   const parts = route.split('/').filter(Boolean);
   let page;
   if (parts[0] === 'lesson' && scenarioById[parts[1]]) page = <Lesson s={scenarioById[parts[1]]} />;
@@ -45,9 +47,12 @@ function Shell() {
   else if (parts[0] === 'listen') page = <ListenRepeat key={route} deck={parts[1] || 'all'} />;
   else if (parts[0] === 'saved') page = <Saved />;
   else if (parts[0] === 'memory') page = <MemoryGuide />;
+  else if (parts[0] === 'match') page = <MatchGame key={route} deck={parts[1] || 'all'} />;
+  else if (parts[0] === 'gap') page = <GapGame key={route} deck={parts[1] || 'all'} />;
+  else if (parts[0] === 'boost') page = <MatchGame key={route} deck="boost" />;
   else page = <Home />;
 
-  const tab = ['practice', 'cards', 'quiz', 'listen', 'saved'].includes(parts[0]) ? 'practice' : parts[0] === 'settings' ? 'settings' : 'learn';
+  const tab = ['practice', 'cards', 'quiz', 'listen', 'saved', 'match', 'gap', 'boost'].includes(parts[0]) ? 'practice' : parts[0] === 'settings' ? 'settings' : 'learn';
 
   return (
     <div className="app">
@@ -59,11 +64,13 @@ function Shell() {
             <small>German for everyday life · ദിവസേന ജർമ്മൻ</small>
           </span>
         </a>
+        <ThemeToggle />
         <InstallButton />
       </header>
       <main className="content">{page}</main>
       <Onboarding />
       <ShareHost />
+      <Celebration />
       <nav className="tabbar">
         <a href="#/" className={tab === 'learn' ? 'on' : ''}>
           <span>📚</span>Learn<small>പഠിക്കാം</small>
@@ -87,6 +94,7 @@ function Home() {
   const mine = myTopicIds(settings);
   const others = scenarios.filter((s) => !mine.includes(s.id));
   const last = scenarioById[settings.last];
+  const fading = fadingCount(progress);
   const today = todayStr();
   const done = progress.daily.date === today ? progress.daily.count : 0;
   const daily = allPhrases[dayIndex() % allPhrases.length];
@@ -115,6 +123,7 @@ function Home() {
           </div>
           <ProgressBar value={done} max={settings.goal} />
         </div>
+        <LevelBar />
         <div className="hero-actions">
           <a className="btn primary" href="#/cards/all">
             {dueCount ? `Review ${dueCount} card${dueCount === 1 ? '' : 's'}` : 'Start flashcards'}
@@ -133,7 +142,17 @@ function Home() {
         <SearchResults query={query} />
       ) : (
       <>
+      <StreakWarning />
+      <a className="card boost-card" href="#/boost">
+        <span className="boost-emoji">⚡</span>
+        <div className="grow">
+          <b>{fading ? `${fading} word${fading === 1 ? '' : 's'} fading from memory` : '2-minute memory boost'}</b>
+          <div className="small">{fading ? 'Boost them now before you forget · മറക്കും മുമ്പ് ഉറപ്പിക്കൂ' : 'A quick game to lock words into memory · ഓർമ്മയിൽ ഉറപ്പിക്കാൻ ഒരു ചെറിയ കളി'}</div>
+        </div>
+        <span className="boost-go">Go</span>
+      </a>
       <TodayCard />
+      {!settings.reminded && <ReminderCard />}
 
       <section className="card daily">
         <div className="eyebrow">⭐ Phrase of the day · ഇന്നത്തെ വാക്യം</div>
@@ -320,6 +339,27 @@ function Practice() {
         <div className="grow">
           <h3>Quiz</h3>
           <Trans en="10 questions: pick the right German and test your listening." ml="10 ചോദ്യങ്ങൾ: ശരിയായ ജർമ്മൻ തിരഞ്ഞെടുക്കൂ, കേൾവി പരീക്ഷിക്കൂ." className="small" />
+        </div>
+      </a>
+      <a className="card mode" href="#/boost">
+        <div className="mode-emoji">⚡</div>
+        <div className="grow">
+          <h3>Memory boost</h3>
+          <Trans en="Finds the words you are starting to forget and locks them in with a quick game." ml="മറന്നുതുടങ്ങുന്ന വാക്കുകൾ കണ്ടെത്തി ഒരു ചെറിയ കളിയിലൂടെ ഉറപ്പിക്കും." className="small" />
+        </div>
+      </a>
+      <a className="card mode" href={`#/match/${deck}`}>
+        <div className="mode-emoji">🧩</div>
+        <div className="grow">
+          <h3>Match the pairs</h3>
+          <Trans en="Race the clock: connect German with its meaning." ml="സമയത്തിനെതിരെ: ജർമ്മനും അർത്ഥവും ചേർക്കൂ." className="small" />
+        </div>
+      </a>
+      <a className="card mode" href={`#/gap/${deck}`}>
+        <div className="mode-emoji">✍️</div>
+        <div className="grow">
+          <h3>Fill the gap</h3>
+          <Trans en="Find the missing word in real sentences." ml="വാക്യത്തിലെ വിട്ടുപോയ വാക്ക് കണ്ടെത്തൂ." className="small" />
         </div>
       </a>
       <a className="card mode" href={`#/listen/${deck}`}>
@@ -607,6 +647,9 @@ function Settings() {
   return (
     <>
       <h1>Settings <small lang="ml">ക്രമീകരണം</small></h1>
+
+      <AppearanceCard />
+      <ReminderCard />
 
       <div className="card">
         <h3>My profile · എന്റെ വിവരങ്ങൾ</h3>

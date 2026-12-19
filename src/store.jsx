@@ -1,16 +1,18 @@
 import { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react';
+import { applyTheme } from './theme.js';
 import { load, save, todayStr, addDays, nextReview, speak } from './lib.js';
 
 const SETTINGS_KEY = 'dd.settings.v1';
 const PROGRESS_KEY = 'dd.progress.v1';
 
-const defaultSettings = { lang: 'both', pron: true, rate: 0.9, voice: '', goal: 10, name: '', job: '', topics: [], onboarded: false, last: '' };
+const defaultSettings = { lang: 'both', pron: true, rate: 0.9, voice: '', goal: 10, name: '', job: '', topics: [], onboarded: false, last: '', theme: 'auto', accent: 'red', remind: '19:00' };
 const defaultProgress = {
   learned: {},
   favs: {},
   srs: {},
   streak: { last: '', count: 0, best: 0 },
   daily: { date: '', count: 0 },
+  xp: 0,
 };
 
 const Ctx = createContext(null);
@@ -20,6 +22,14 @@ export function StoreProvider({ children }) {
   const [progress, setProgress] = useState(() => load(PROGRESS_KEY, defaultProgress));
 
   useEffect(() => save(SETTINGS_KEY, settings), [settings]);
+  useEffect(() => {
+    applyTheme(settings);
+    if (settings.theme !== 'auto') return;
+    const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
+    const on = () => applyTheme(settings);
+    mq?.addEventListener?.('change', on);
+    return () => mq?.removeEventListener?.('change', on);
+  }, [settings.theme, settings.accent]);
   useEffect(() => save(PROGRESS_KEY, progress), [progress]);
 
   const setSettings = useCallback((patch) => setSettingsState((s) => ({ ...s, ...patch })), []);
@@ -33,7 +43,7 @@ export function StoreProvider({ children }) {
       const count = streak.last === addDays(today, -1) ? streak.count + 1 : 1;
       streak = { last: today, count, best: Math.max(streak.best || 0, count) };
     }
-    return { ...p, daily, streak };
+    return { ...p, daily, streak, xp: (p.xp || 0) + 1 };
   };
 
   const toggleLearned = useCallback((id) => {
