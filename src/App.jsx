@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { StoreProvider, useStore, Trans } from './store.jsx';
 import { scenarios, scenarioById, allPhrases, allItems, deckItems } from './data.js';
 import { PhraseCard, WordRow, DialogueView, ProgressBar, PlayButtons, GermanWord, useMic, MicResult } from './components.jsx';
+import { InstallButton, InstallCard } from './install.jsx';
 import { todayStr, dayIndex, shuffle, sample, greeting, stopSpeaking, germanVoices, ttsSupported, srSupported } from './lib.js';
 
 // ---------- tiny hash router ----------
@@ -52,6 +53,7 @@ function Shell() {
             <small>German for everyday life · ദിവസേന ജർമ്മൻ</small>
           </span>
         </a>
+        <InstallButton />
       </header>
       <main className="content">{page}</main>
       <nav className="tabbar">
@@ -143,7 +145,7 @@ function Home() {
         })}
       </div>
 
-      <InstallHint />
+      <InstallCard />
     </>
   );
 }
@@ -151,15 +153,6 @@ function Home() {
 function shiftDay(d, n) {
   const [y, m, day] = d.split('-').map(Number);
   return todayStr(new Date(y, m - 1, day + n));
-}
-
-function InstallHint() {
-  return (
-    <div className="card install muted small">
-      📱 <b>Tip:</b> Add this app to your home screen — Safari: Share → “Add to Home Screen”. Chrome: ⋮ → “Install app”.
-      <div lang="ml">ഫോണിന്റെ ഹോം സ്ക്രീനിൽ ചേർത്താൽ ഒരു ആപ്പ് പോലെ ഉപയോഗിക്കാം.</div>
-    </div>
-  );
 }
 
 // ---------- Lesson ----------
@@ -564,6 +557,8 @@ function Settings() {
         </div>
         <p className="small muted">Each card reviewed, quiz answer, phrase learned or sentence spoken counts as 1.</p>
       </div>
+
+      <InstallCard />
 
       <div className="card">
         <h3>Your data</h3>
