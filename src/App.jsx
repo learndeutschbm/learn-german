@@ -3,6 +3,9 @@ import { StoreProvider, useStore, Trans } from './store.jsx';
 import { scenarios, scenarioById, allPhrases, allItems, deckItems } from './data.js';
 import { PhraseCard, WordRow, DialogueView, ProgressBar, PlayButtons, GermanWord, useMic, MicResult } from './components.jsx';
 import { InstallButton, InstallCard } from './install.jsx';
+import { ShareHost, share, appUrl } from './share.jsx';
+import { Onboarding, ProfileEditor, SearchBox, SearchResults, TodayCard, ShareCard, Saved, ListenRepeat, MemoryGuide, myTopicIds } from './extras.jsx';
+import { Trick } from './components.jsx';
 import { todayStr, dayIndex, shuffle, sample, greeting, stopSpeaking, germanVoices, ttsSupported, srSupported } from './lib.js';
 
 // ---------- tiny hash router ----------
@@ -39,9 +42,12 @@ function Shell() {
   else if (parts[0] === 'cards') page = <Flashcards key={route} deck={parts[1] || 'all'} />;
   else if (parts[0] === 'quiz') page = <Quiz key={route} deck={parts[1] || 'all'} />;
   else if (parts[0] === 'settings') page = <Settings />;
+  else if (parts[0] === 'listen') page = <ListenRepeat key={route} deck={parts[1] || 'all'} />;
+  else if (parts[0] === 'saved') page = <Saved />;
+  else if (parts[0] === 'memory') page = <MemoryGuide />;
   else page = <Home />;
 
-  const tab = ['practice', 'cards', 'quiz'].includes(parts[0]) ? 'practice' : parts[0] === 'settings' ? 'settings' : 'learn';
+  const tab = ['practice', 'cards', 'quiz', 'listen', 'saved'].includes(parts[0]) ? 'practice' : parts[0] === 'settings' ? 'settings' : 'learn';
 
   return (
     <div className="app">
@@ -56,6 +62,8 @@ function Shell() {
         <InstallButton />
       </header>
       <main className="content">{page}</main>
+      <Onboarding />
+      <ShareHost />
       <nav className="tabbar">
         <a href="#/" className={tab === 'learn' ? 'on' : ''}>
           <span>📚</span>Learn<small>പഠിക്കാം</small>
@@ -74,7 +82,11 @@ function Shell() {
 // ---------- Home ----------
 function Home() {
   const { progress, settings } = useStore();
+  const [query, setQuery] = useState('');
   const g = greeting();
+  const mine = myTopicIds(settings);
+  const others = scenarios.filter((s) => !mine.includes(s.id));
+  const last = scenarioById[settings.last];
   const today = todayStr();
   const done = progress.daily.date === today ? progress.daily.count : 0;
   const daily = allPhrases[dayIndex() % allPhrases.length];
@@ -87,7 +99,7 @@ function Home() {
       <section className="hero card">
         <div className="hero-top">
           <div>
-            <h1 lang="de">{g.de}</h1>
+            <h1 lang="de">{settings.name ? `${g.de.replace('!', '')}, ${settings.name}!` : g.de}</h1>
             <Trans en={g.en} ml={g.ml} className="small" />
           </div>
           <div className="streak" title="Day streak">
@@ -109,7 +121,19 @@ function Home() {
           </a>
           <a className="btn" href="#/quiz/all">Quick quiz</a>
         </div>
+        {last && (
+          <a className="continue" href={`#/lesson/${last.id}`}>
+            ▶ Continue: {last.emoji} {last.en} <span className="muted">· തുടരൂ</span>
+          </a>
+        )}
       </section>
+
+      <SearchBox query={query} setQuery={setQuery} />
+      {query ? (
+        <SearchResults query={query} />
+      ) : (
+      <>
+      <TodayCard />
 
       <section className="card daily">
         <div className="eyebrow">⭐ Phrase of the day · ഇന്നത്തെ വാക്യം</div>
@@ -121,21 +145,56 @@ function Home() {
           <PlayButtons text={daily.de} />
         </div>
         <Trans en={daily.en} ml={daily.ml} />
-        <a className="link" href={`#/lesson/${daily.scenario}`}>
-          From: {scenarioById[daily.scenario].en} →
-        </a>
+        <div className="row-between">
+          <a className="link" href={`#/lesson/${daily.scenario}`}>
+            From: {scenarioById[daily.scenario].en} →
+          </a>
+          <button className="chip" onClick={() => share({ text: `🇩🇪 Phrase of the day: ${daily.de}\n🇬🇧 ${daily.en}\n🇮🇳 ${daily.ml}`, url: appUrl(`/lesson/${daily.scenario}`) })}>↗ Share</button>
+        </div>
       </section>
 
+      <a className="card memory-link" href="#/memory">
+        <span className="mode-emoji">🧠</span>
+        <div className="grow">
+          <b>How to never forget</b>
+          <div className="small muted">10 memory tricks + easy der/die/das rules</div>
+          <div className="small muted" lang="ml">മറക്കാതിരിക്കാനുള്ള 10 സൂത്രങ്ങൾ</div>
+        </div>
+        <span className="muted">→</span>
+      </a>
+
+      {mine.length > 0 && (
+        <>
+          <h2 className="section-title">
+            For you {settings.name ? `, ${settings.name}` : ''} <small lang="ml">നിങ്ങൾക്കായി</small>
+          </h2>
+          <TopicGrid list={mine.map((id) => scenarioById[id])} />
+        </>
+      )}
+
       <h2 className="section-title">
-        Everyday situations <small lang="ml">ദൈനംദിന സാഹചര്യങ്ങൾ</small>
+        {mine.length ? 'More topics' : 'Everyday situations'} <small lang="ml">ദൈനംദിന സാഹചര്യങ്ങൾ</small>
       </h2>
+      <TopicGrid list={mine.length ? others : scenarios} />
+
+      <ShareCard />
+      <InstallCard />
+      </>
+      )}
+    </>
+  );
+}
+
+function TopicGrid({ list }) {
+  const { progress } = useStore();
+  return (
       <div className="grid">
-        {scenarios.map((s) => {
+        {list.map((s) => {
           const items = [...s.phrases, ...s.words];
           const learned = items.filter((i) => progress.learned[i.id]).length;
           return (
             <a key={s.id} className="card tile" href={`#/lesson/${s.id}`}>
-              <div className="tile-emoji">{s.emoji}</div>
+              <div className="tile-emoji">{s.emoji}{s.pack && <span className="badge">Job</span>}</div>
               <div className="tile-de" lang="de">{s.de}</div>
               <Trans en={s.en} ml={s.ml} className="small" />
               <ProgressBar value={learned} max={items.length} />
@@ -144,9 +203,6 @@ function Home() {
           );
         })}
       </div>
-
-      <InstallCard />
-    </>
   );
 }
 
@@ -158,7 +214,8 @@ function shiftDay(d, n) {
 // ---------- Lesson ----------
 function Lesson({ s }) {
   const [tab, setTab] = useState('phrases');
-  const { progress } = useStore();
+  const { progress, setSettings } = useStore();
+  useEffect(() => setSettings({ last: s.id }), [s.id, setSettings]);
   const items = [...s.phrases, ...s.words];
   const learned = items.filter((i) => progress.learned[i.id]).length;
   return (
@@ -173,6 +230,7 @@ function Lesson({ s }) {
       </section>
       <Trans en={s.about.en} ml={s.about.ml} className="small muted about" />
       <ProgressBar value={learned} max={items.length} />
+      <a className="btn listen-cta" href={`#/listen/${s.id}`}>🎧 Listen & repeat (hands-free) · കേട്ട് ആവർത്തിക്കൂ</a>
 
       <div className="tabs" role="tablist">
         {[
@@ -210,6 +268,7 @@ function Lesson({ s }) {
       <div className="cta-row">
         <a className="btn primary" href={`#/cards/${s.id}`}>🃏 Flashcards</a>
         <a className="btn" href={`#/quiz/${s.id}`}>❓ Quiz</a>
+        <a className="btn" href={`#/listen/${s.id}`}>🎧 Listen</a>
       </div>
     </>
   );
@@ -220,7 +279,8 @@ function Practice() {
   const { progress } = useStore();
   const [deck, setDeck] = useState('all');
   const today = todayStr();
-  const items = deckItems(deck);
+  const items = deckItems(deck, progress.favs || {});
+  const savedCount = Object.keys(progress.favs || {}).length;
   const due = items.filter((i) => progress.srs[i.id] && progress.srs[i.id].due <= today).length;
   const fresh = items.filter((i) => !progress.srs[i.id]).length;
   const learnedAll = allItems.filter((i) => progress.learned[i.id]).length;
@@ -238,6 +298,7 @@ function Practice() {
         <span>Topic · വിഷയം</span>
         <select value={deck} onChange={(e) => setDeck(e.target.value)}>
           <option value="all">All topics</option>
+          <option value="favs">⭐ My saved ({savedCount})</option>
           {scenarios.map((s) => (
             <option key={s.id} value={s.id}>
               {s.emoji} {s.en} — {s.de}
@@ -261,8 +322,29 @@ function Practice() {
           <Trans en="10 questions: pick the right German and test your listening." ml="10 ചോദ്യങ്ങൾ: ശരിയായ ജർമ്മൻ തിരഞ്ഞെടുക്കൂ, കേൾവി പരീക്ഷിക്കൂ." className="small" />
         </div>
       </a>
+      <a className="card mode" href={`#/listen/${deck}`}>
+        <div className="mode-emoji">🎧</div>
+        <div className="grow">
+          <h3>Listen & repeat</h3>
+          <Trans en="Hands-free: great on the train or in your break." ml="കൈ ഉപയോഗിക്കാതെ: ട്രെയിനിലോ ബ്രേക്കിലോ പരിശീലിക്കാം." className="small" />
+        </div>
+      </a>
+      <a className="card mode" href="#/saved">
+        <div className="mode-emoji">⭐</div>
+        <div className="grow">
+          <h3>My saved phrases</h3>
+          <Trans en={`${savedCount} saved. Tap ☆ Save on any phrase to add it.`} ml={`${savedCount} എണ്ണം സേവ് ചെയ്തു.`} className="small" />
+        </div>
+      </a>
+      <a className="card mode" href="#/memory">
+        <div className="mode-emoji">🧠</div>
+        <div className="grow">
+          <h3>Memory tricks</h3>
+          <Trans en="How to remember everything you learn." ml="പഠിച്ചതെല്ലാം എങ്ങനെ ഓർമ്മയിൽ നിർത്താം." className="small" />
+        </div>
+      </a>
       {srSupported && (
-        <a className="card mode" href={`#/lesson/${deck === 'all' ? 'basics' : deck}`}>
+        <a className="card mode" href={`#/lesson/${scenarioById[deck] ? deck : 'basics'}`}>
           <div className="mode-emoji">🎤</div>
           <div className="grow">
             <h3>Speaking</h3>
@@ -284,7 +366,14 @@ function buildQueue(items, srs) {
 
 function Flashcards({ deck }) {
   const { progress, review, say, settings } = useStore();
-  const items = deckItems(deck);
+  const mine = myTopicIds(settings);
+  const items = useMemo(() => {
+    const list = deckItems(deck, progress.favs || {});
+    if (deck !== 'all' || !mine.length) return list;
+    const rank = (i) => (mine.includes(i.scenario) ? mine.indexOf(i.scenario) : 99);
+    return [...list].sort((a, b) => rank(a) - rank(b));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [deck]);
   const [queue, setQueue] = useState(() => buildQueue(items, progress.srs));
   const [idx, setIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -361,6 +450,7 @@ function Flashcards({ deck }) {
         ) : null}
         {(showFront === 'meaning' || flipped) && <Trans en={card.en} ml={card.ml} className={flipped ? '' : 'big-trans'} />}
         {flipped && settings.pron && card.pron && <div className="pron" lang="ml">🗣️ {card.pron}</div>}
+        {flipped && card.trick && <div className="trick"><span className="tip-icon">🧠</span><Trans en={card.trick.en} ml={card.trick.ml} /></div>}
         {!flipped && <div className="tap muted">Tap to show answer · ഉത്തരം കാണാൻ ടാപ്പ് ചെയ്യൂ</div>}
       </div>
 
@@ -395,8 +485,8 @@ function makeQuestions(items) {
 }
 
 function Quiz({ deck }) {
-  const { say, recordPractice } = useStore();
-  const items = deckItems(deck);
+  const { say, recordPractice, progress } = useStore();
+  const items = deckItems(deck, progress.favs || {});
   const [qs, setQs] = useState(() => makeQuestions(items));
   const [n, setN] = useState(0);
   const [picked, setPicked] = useState(null);
@@ -408,6 +498,14 @@ function Quiz({ deck }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [n, qs]);
 
+  if (!qs.length) {
+    return (
+      <>
+        <a className="back" href="#/practice">← Practice</a>
+        <div className="card center muted">Nothing to quiz yet. Save some phrases first. · ആദ്യം കുറച്ച് വാക്യങ്ങൾ സേവ് ചെയ്യൂ.</div>
+      </>
+    );
+  }
   if (!q) {
     const pct = Math.round((score / qs.length) * 100);
     return (
@@ -423,6 +521,14 @@ function Quiz({ deck }) {
           <div className="cta-row">
             <button className="btn primary" onClick={() => { setQs(makeQuestions(items)); setN(0); setScore(0); setPicked(null); }}>
               New quiz
+            </button>
+            <button
+              className="btn"
+              onClick={() =>
+                share({ text: `I scored ${score}/${qs.length} in my German quiz on Deutsch Daily 🇩🇪 Can you beat me? 💪\nജർമ്മൻ ക്വിസിൽ എനിക്ക് ${score}/${qs.length} കിട്ടി!` })
+              }
+            >
+              ↗ Share score
             </button>
             <a className="btn" href="#/">Home</a>
           </div>
@@ -503,6 +609,11 @@ function Settings() {
       <h1>Settings <small lang="ml">ക്രമീകരണം</small></h1>
 
       <div className="card">
+        <h3>My profile · എന്റെ വിവരങ്ങൾ</h3>
+        <ProfileEditor compact onDone={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
+      </div>
+
+      <div className="card">
         <h3>Translation language · വിവർത്തന ഭാഷ</h3>
         <div className="seg">
           {[
@@ -558,6 +669,7 @@ function Settings() {
         <p className="small muted">Each card reviewed, quiz answer, phrase learned or sentence spoken counts as 1.</p>
       </div>
 
+      <ShareCard />
       <InstallCard />
 
       <div className="card">

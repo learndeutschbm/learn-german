@@ -79,14 +79,23 @@ function cleanForSpeech(text) {
   return text.replace(/…|\.\.\./g, ' ').replace(/\s*\/\s*/g, '. ').replace(/\(.*?\)/g, '');
 }
 
-export function speak(text, { rate = 0.95, voiceName = '', alt = false } = {}) {
+export function speak(text, { rate = 0.95, voiceName = '', alt = false, lang = 'de-DE' } = {}) {
   return new Promise((resolve) => {
     if (!ttsSupported) return resolve();
     const synth = window.speechSynthesis;
     if (synth.speaking || synth.pending) synth.cancel();
     const u = new SpeechSynthesisUtterance(cleanForSpeech(text));
-    u.lang = 'de-DE';
+    u.lang = lang;
     u.rate = rate;
+    if (!lang.startsWith('de')) {
+      refreshVoices();
+      const v = voices.find((x) => x.lang && x.lang.toLowerCase().startsWith(lang.slice(0, 2)));
+      if (v) u.voice = v;
+      u.onend = () => resolve();
+      u.onerror = () => resolve();
+      setTimeout(() => synth.speak(u), 30);
+      return;
+    }
     const list = germanVoices();
     let v = list.find((x) => x.name === voiceName) || list[0];
     if (alt && list.length > 1) v = list.find((x) => x !== v) || v;

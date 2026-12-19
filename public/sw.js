@@ -1,5 +1,5 @@
 // Simple offline support: network first for pages, cache first for assets.
-const CACHE = 'deutsch-daily-v2';
+const CACHE = 'deutsch-daily-v3';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/icon.svg', '/manifest.webmanifest'])));
   self.skipWaiting();

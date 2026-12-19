@@ -540,6 +540,293 @@ const raw = [
       ['in der Nähe', 'nearby', 'അടുത്ത്'],
     ],
   },
+  {
+    id: 'nursing',
+    pack: true,
+    emoji: '🏥',
+    de: 'Pflege & Krankenhaus',
+    en: 'Nursing & hospital',
+    ml: 'നഴ്സിംഗും ആശുപത്രിയും',
+    about: {
+      en: 'Job pack for nurses and carers: talk with patients and colleagues on the ward.',
+      ml: 'നഴ്സുമാർക്കും കെയർഗിവർമാർക്കും: വാർഡിൽ രോഗികളോടും സഹപ്രവർത്തകരോടും സംസാരിക്കാൻ.',
+    },
+    phrases: [
+      ['Guten Morgen, wie haben Sie geschlafen?', 'Good morning, how did you sleep?', 'സുപ്രഭാതം, നിങ്ങൾ നന്നായി ഉറങ്ങിയോ?', 'ഗൂട്ടൻ മോർഗൻ, വീ ഹാബെൻ സീ ഗെഷ്ലാഫൻ?'],
+      ['Haben Sie Schmerzen?', 'Are you in pain?', 'നിങ്ങൾക്ക് വേദനയുണ്ടോ?', 'ഹാബെൻ സീ ഷ്മേർട്സൻ?'],
+      ['Wo tut es weh?', 'Where does it hurt?', 'എവിടെയാണ് വേദന?', 'വോ ടൂട്ട് എസ് വേ?'],
+      ['Wie stark sind die Schmerzen, von null bis zehn?', 'How bad is the pain, from zero to ten?', 'പൂജ്യം മുതൽ പത്ത് വരെ, വേദന എത്രയുണ്ട്?', 'വീ ഷ്ടാർക് സിന്റ് ഡീ ഷ്മേർട്സൻ, ഫോൺ നുൾ ബിസ് ട്സേൻ?'],
+      ['Ich messe jetzt Ihren Blutdruck.', 'I’ll measure your blood pressure now.', 'ഞാൻ ഇപ്പോൾ നിങ്ങളുടെ രക്തസമ്മർദ്ദം അളക്കാം.', 'ഇഷ് മെസെ യെറ്റ്സ്റ്റ് ഈറൻ ബ്ലൂട്ട്ഡ്രുക്'],
+      ['Bitte machen Sie den Arm frei.', 'Please roll up your sleeve.', 'ദയവായി കൈ (സ്ലീവ്) മുകളിലേക്ക് ആക്കൂ.', 'ബിറ്റെ മാഹൻ സീ ഡേൻ ആം ഫ്രൈ'],
+      ['Haben Sie Ihre Tabletten genommen?', 'Have you taken your tablets?', 'നിങ്ങൾ ഗുളികകൾ കഴിച്ചോ?', 'ഹാബെൻ സീ ഈറെ ടാബ്ലെറ്റൻ ഗെനോമൻ?'],
+      ['Brauchen Sie Hilfe beim Aufstehen?', 'Do you need help getting up?', 'എഴുന്നേൽക്കാൻ സഹായം വേണോ?', 'ബ്രൗഹൻ സീ ഹിൽഫെ ബൈം ഔഫ്ഷ്ടേഎൻ?'],
+      ['Möchten Sie etwas trinken?', 'Would you like something to drink?', 'എന്തെങ്കിലും കുടിക്കണോ?', 'മ്യോഷ്റ്റൻ സീ എറ്റ്വാസ് ട്രിങ്കൻ?'],
+      ['Klingeln Sie bitte, wenn Sie etwas brauchen.', 'Please ring if you need anything.', 'എന്തെങ്കിലും വേണമെങ്കിൽ ദയവായി ബെൽ അടിക്കൂ.', 'ക്ലിങ്ങെൽൻ സീ ബിറ്റെ, വെൻ സീ എറ്റ്വാസ് ബ്രൗഹൻ'],
+      ['Ich sage dem Arzt Bescheid.', 'I’ll let the doctor know.', 'ഞാൻ ഡോക്ടറെ അറിയിക്കാം.', 'ഇഷ് സാഗെ ഡേം ആർട്സ്റ്റ് ബെഷൈറ്റ്'],
+      ['Kannst du mir bei der Übergabe helfen?', 'Can you help me with the handover?', 'ഹാൻഡ്ഓവറിൽ എന്നെ സഹായിക്കാമോ?', 'കാൻസ്റ്റ് ദു മീർ ബൈ ഡേർ യൂബർഗാബെ ഹെൽഫൻ?', {
+        en: '“Übergabe” = the shift handover, when you report on each patient to the next shift.',
+        ml: '“Übergabe” = ഷിഫ്റ്റ് ഹാൻഡ്ഓവർ, അടുത്ത ഷിഫ്റ്റിന് ഓരോ രോഗിയുടെയും വിവരം കൈമാറുന്നത്.',
+      }],
+      ['Ich habe heute Frühdienst.', 'I’m on the early shift today.', 'ഇന്ന് എനിക്ക് രാവിലത്തെ ഷിഫ്റ്റാണ്.', 'ഇഷ് ഹാബെ ഹോയ്റ്റെ ഫ്രൂഡീൻസ്റ്റ്', {
+        en: 'Frühdienst = early shift · Spätdienst = late shift · Nachtdienst = night shift.',
+        ml: 'Frühdienst = രാവിലത്തെ ഷിഫ്റ്റ് · Spätdienst = വൈകിട്ടത്തെ ഷിഫ്റ്റ് · Nachtdienst = രാത്രി ഷിഫ്റ്റ്.',
+      }],
+    ],
+    dialogue: {
+      title: { en: 'Morning round with a patient', ml: 'രാവിലെ രോഗിയുടെ അടുത്ത്' },
+      people: { me: 'You (nurse)', other: 'Patient' },
+      lines: [
+        ['me', 'Guten Morgen, Frau Schneider! Wie geht es Ihnen heute?', 'Good morning, Mrs Schneider! How are you today?', 'സുപ്രഭാതം, മിസിസ് ഷ്നൈഡർ! ഇന്ന് എങ്ങനെയുണ്ട്?'],
+        ['other', 'Nicht so gut. Ich habe schlecht geschlafen.', 'Not so good. I slept badly.', 'അത്ര സുഖമില്ല. ശരിക്ക് ഉറങ്ങിയില്ല.'],
+        ['me', 'Haben Sie Schmerzen?', 'Are you in pain?', 'വേദനയുണ്ടോ?'],
+        ['other', 'Ja, mein Rücken tut weh.', 'Yes, my back hurts.', 'ഉണ്ട്, എന്റെ നടുവ് വേദനിക്കുന്നു.'],
+        ['me', 'Wie stark, von null bis zehn?', 'How bad, from zero to ten?', 'പൂജ്യം മുതൽ പത്ത് വരെ, എത്ര?'],
+        ['other', 'Ungefähr sechs.', 'About six.', 'ഏകദേശം ആറ്.'],
+        ['me', 'Ich sage dem Arzt Bescheid. Möchten Sie etwas trinken?', 'I’ll let the doctor know. Would you like something to drink?', 'ഞാൻ ഡോക്ടറെ അറിയിക്കാം. എന്തെങ്കിലും കുടിക്കണോ?'],
+        ['other', 'Ja, einen Tee, bitte.', 'Yes, a tea, please.', 'വേണം, ഒരു ചായ, ദയവായി.'],
+      ],
+    },
+    words: [
+      ['die Station', 'ward', 'വാർഡ്'],
+      ['der Patient / die Patientin', 'patient (m / f)', 'രോഗി'],
+      ['die Pflegekraft', 'nurse / carer', 'നഴ്സ് / പരിചാരിക'],
+      ['der Dienst', 'shift / duty', 'ഡ്യൂട്ടി'],
+      ['die Übergabe', 'shift handover', 'ഹാൻഡ്ഓവർ'],
+      ['der Blutdruck', 'blood pressure', 'രക്തസമ്മർദ്ദം'],
+      ['die Spritze', 'injection', 'കുത്തിവയ്പ്'],
+      ['das Bett', 'bed', 'കിടക്ക'],
+    ],
+  },
+
+  {
+    id: 'office-it',
+    pack: true,
+    emoji: '💻',
+    de: 'Büro & IT',
+    en: 'Office & IT',
+    ml: 'ഓഫീസും ഐടിയും',
+    about: {
+      en: 'Job pack for office and IT work: video calls, deadlines, emails and tech problems.',
+      ml: 'ഓഫീസ്, ഐടി ജോലിക്ക്: വീഡിയോ കോൾ, ഡെഡ്‌ലൈൻ, ഇമെയിൽ, സാങ്കേതിക പ്രശ്നങ്ങൾ.',
+    },
+    phrases: [
+      ['Ich bin heute im Homeoffice.', 'I’m working from home today.', 'ഇന്ന് ഞാൻ വീട്ടിൽ നിന്നാണ് ജോലി ചെയ്യുന്നത്.', 'ഇഷ് ബിൻ ഹോയ്റ്റെ ഇം ഹോം-ഓഫിസ്'],
+      ['Kannst du mich hören?', 'Can you hear me?', 'എന്നെ കേൾക്കാമോ?', 'കാൻസ്റ്റ് ദു മിഷ് ഹ്യോറൻ?'],
+      ['Du bist stummgeschaltet.', 'You’re on mute.', 'നീ മ്യൂട്ടിലാണ്.', 'ദു ബിസ്റ്റ് ഷ്ടുംഗെഷാൽട്ടെറ്റ്'],
+      ['Ich teile meinen Bildschirm.', 'I’ll share my screen.', 'ഞാൻ എന്റെ സ്ക്രീൻ ഷെയർ ചെയ്യാം.', 'ഇഷ് ടൈലെ മൈനൻ ബിൽറ്റ്ഷിർം'],
+      ['Kannst du meinen Bildschirm sehen?', 'Can you see my screen?', 'എന്റെ സ്ക്രീൻ കാണാമോ?', 'കാൻസ്റ്റ് ദു മൈനൻ ബിൽറ്റ്ഷിർം സേഎൻ?'],
+      ['Bis wann brauchst du das?', 'By when do you need this?', 'ഇത് എപ്പോഴേക്കാണ് വേണ്ടത്?', 'ബിസ് വാൻ ബ്രൗഹ്സ്റ്റ് ദു ദാസ്?'],
+      ['Das schaffe ich bis Freitag.', 'I can get that done by Friday.', 'വെള്ളിയാഴ്ചയോടെ ഞാൻ അത് തീർക്കാം.', 'ദാസ് ഷാഫെ ഇഷ് ബിസ് ഫ്രൈടാക്'],
+      ['Können wir das kurz besprechen?', 'Can we discuss this briefly?', 'നമുക്ക് ഇത് ചുരുക്കി ഒന്ന് ചർച്ച ചെയ്യാമോ?', 'ക്യോനൻ വീർ ദാസ് കുർട്സ് ബെഷ്പ്രെഷൻ?'],
+      ['Ich habe ein Problem mit meinem Laptop.', 'I have a problem with my laptop.', 'എന്റെ ലാപ്ടോപ്പിന് ഒരു പ്രശ്നമുണ്ട്.', 'ഇഷ് ഹാബെ ഐൻ പ്രോബ്ലേം മിറ്റ് മൈനെം ലെപ്ടോപ്'],
+      ['Ich komme nicht ins System.', 'I can’t get into the system.', 'എനിക്ക് സിസ്റ്റത്തിൽ കയറാൻ പറ്റുന്നില്ല.', 'ഇഷ് കൊമെ നിഷ്ട് ഇൻസ് സിസ്റ്റേം'],
+      ['Kannst du mir das bitte per Mail schicken?', 'Can you send me that by email, please?', 'അത് ഇമെയിലിൽ അയച്ചുതരാമോ?', 'കാൻസ്റ്റ് ദു മീർ ദാസ് ബിറ്റെ പെർ മെയിൽ ഷിക്കൻ?'],
+      ['Ich bin gleich wieder da.', 'I’ll be right back.', 'ഞാൻ ഇപ്പോൾ തിരിച്ചുവരാം.', 'ഇഷ് ബിൻ ഗ്ലൈഷ് വീഡർ ഡാ'],
+      ['Mit freundlichen Grüßen', 'Kind regards (end of a formal email)', 'സ്നേഹാദരങ്ങളോടെ (ഔപചാരിക ഇമെയിലിന്റെ അവസാനം)', 'മിറ്റ് ഫ്രോയ്ന്റ്ലിഷൻ ഗ്രൂസൻ', {
+        en: 'Formal email: “Sehr geehrte Frau Müller,” … “Mit freundlichen Grüßen”. With colleagues: “Hallo Jonas,” … “Viele Grüße”.',
+        ml: 'ഔപചാരികം: “Sehr geehrte Frau Müller,” … “Mit freundlichen Grüßen”. സഹപ്രവർത്തകരോട്: “Hallo Jonas,” … “Viele Grüße”.',
+      }],
+    ],
+    dialogue: {
+      title: { en: 'Morning team call', ml: 'രാവിലത്തെ ടീം കോൾ' },
+      people: { me: 'You', other: 'Jonas (team lead)' },
+      lines: [
+        ['other', 'Guten Morgen zusammen! Kannst du uns hören?', 'Good morning, everyone! Can you hear us?', 'എല്ലാവർക്കും സുപ്രഭാതം! ഞങ്ങളെ കേൾക്കാമോ?'],
+        ['me', 'Ja, ich höre euch gut.', 'Yes, I can hear you well.', 'ഉണ്ട്, നന്നായി കേൾക്കാം.'],
+        ['other', 'Super. Wie weit bist du mit dem Bericht?', 'Great. How far are you with the report?', 'കൊള്ളാം. റിപ്പോർട്ട് എവിടെ വരെയായി?'],
+        ['me', 'Fast fertig. Das schaffe ich bis Freitag.', 'Almost done. I’ll finish it by Friday.', 'ഏകദേശം കഴിഞ്ഞു. വെള്ളിയാഴ്ചയോടെ തീർക്കാം.'],
+        ['other', 'Perfekt. Gibt es Probleme?', 'Perfect. Any problems?', 'നല്ലത്. എന്തെങ്കിലും പ്രശ്നമുണ്ടോ?'],
+        ['me', 'Ja, ich komme nicht ins System. Kannst du der IT Bescheid sagen?', 'Yes, I can’t get into the system. Can you tell IT?', 'ഉണ്ട്, എനിക്ക് സിസ്റ്റത്തിൽ കയറാൻ പറ്റുന്നില്ല. IT-യെ ഒന്ന് അറിയിക്കാമോ?'],
+        ['other', 'Klar, mache ich.', 'Sure, I will.', 'തീർച്ചയായും, ചെയ്യാം.'],
+      ],
+    },
+    words: [
+      ['der Bildschirm', 'screen', 'സ്ക്രീൻ'],
+      ['die Aufgabe', 'task', 'ചുമതല'],
+      ['der Bericht', 'report', 'റിപ്പോർട്ട്'],
+      ['die Abteilung', 'department', 'വിഭാഗം'],
+      ['der Drucker', 'printer', 'പ്രിന്റർ'],
+      ['das Passwort', 'password', 'പാസ്‌വേഡ്'],
+      ['die Überstunden', 'overtime', 'അധിക സമയ ജോലി'],
+      ['die Kündigungsfrist', 'notice period', 'നോട്ടീസ് പിരീഡ്'],
+    ],
+  },
+
+  {
+    id: 'factory',
+    pack: true,
+    emoji: '🏭',
+    de: 'Produktion & Instandhaltung',
+    en: 'Production & maintenance',
+    ml: 'പ്രൊഡക്ഷനും മെയിന്റനൻസും',
+    about: {
+      en: 'Job pack for factory work: breakdowns, error messages, fixing machines, spare parts and safety.',
+      ml: 'ഫാക്ടറി ജോലിക്ക്: മെഷീൻ തകരാർ, എറർ മെസേജ്, റിപ്പയർ, സ്പെയർ പാർട്ട്, സുരക്ഷ.',
+    },
+    phrases: [
+      ['Die Maschine ist ausgefallen.', 'The machine has broken down.', 'മെഷീൻ പ്രവർത്തനം നിലച്ചു.', 'ഡീ മാഷീനെ ഇസ്റ്റ് ഔസ്ഗെഫാലൻ'],
+      ['Die Anlage steht.', 'The line is down (stopped).', 'ലൈൻ നിന്നുപോയി.', 'ഡീ അൻലാഗെ ഷ്ടേറ്റ്', {
+        en: '“Anlage” = the whole system or line. “Stillstand” = downtime.',
+        ml: '“Anlage” = മുഴുവൻ സിസ്റ്റം / ലൈൻ. “Stillstand” = ഡൗൺടൈം.',
+      }],
+      ['Was ist das Problem?', 'What’s the problem?', 'എന്താണ് പ്രശ്നം?', 'വാസ് ഇസ്റ്റ് ദാസ് പ്രോബ്ലേം?'],
+      ['Welche Fehlermeldung kommt?', 'What error message is showing?', 'ഏത് എറർ മെസേജാണ് വരുന്നത്?', 'വെൽഷെ ഫേലർമെൽഡുങ് കോംട്ട്?'],
+      ['Wie können wir das reparieren?', 'How can we fix this?', 'നമുക്ക് ഇത് എങ്ങനെ ശരിയാക്കാം?', 'വീ ക്യോനൻ വീർ ദാസ് റെപ്പാരീറൻ?'],
+      ['Ich schaue mir das an.', 'I’ll take a look at it.', 'ഞാൻ അതൊന്ന് നോക്കാം.', 'ഇഷ് ഷൗഎ മീർ ദാസ് അൻ'],
+      ['Ich mache das.', 'I’ll do that.', 'ഞാൻ അത് ചെയ്യാം.', 'ഇഷ് മാഹെ ദാസ്'],
+      ['Kannst du das machen?', 'Can you do that?', 'നിനക്ക് അത് ചെയ്യാമോ?', 'കാൻസ്റ്റ് ദു ദാസ് മാഹൻ?'],
+      ['Mach du das, ich kümmere mich um die andere Maschine.', 'You do that, I’ll take care of the other machine.', 'നീ അത് ചെയ്യ്, മറ്റേ മെഷീൻ ഞാൻ നോക്കാം.', 'മാഹ് ദു ദാസ്, ഇഷ് ക്യൂമെറെ മിഷ് ഉം ഡീ അൻഡെറെ മാഷീനെ'],
+      ['Bitte die Maschine abschalten und sichern.', 'Please switch off and lock out the machine.', 'ദയവായി മെഷീൻ ഓഫ് ചെയ്ത് ലോക്ക് ചെയ്യൂ.', 'ബിറ്റെ ഡീ മാഷീനെ ആപ്ഷാൽട്ടൻ ഉന്റ് സിഷേർൻ', {
+        en: 'Safety first: always follow your site’s lockout/tagout rules before you touch a machine.',
+        ml: 'സുരക്ഷ ആദ്യം: മെഷീനിൽ തൊടുന്നതിന് മുമ്പ് എപ്പോഴും നിങ്ങളുടെ സ്ഥാപനത്തിലെ ലോക്കൗട്ട് നിയമങ്ങൾ പാലിക്കുക.',
+      }],
+      ['Vorsicht!', 'Watch out!', 'സൂക്ഷിക്കൂ!', 'ഫോർസിഷ്റ്റ്!'],
+      ['Wir brauchen ein Ersatzteil.', 'We need a spare part.', 'നമുക്ക് ഒരു സ്പെയർ പാർട്ട് വേണം.', 'വീർ ബ്രൗഹൻ ഐൻ എർസാറ്റ്സ്-ടൈൽ'],
+      ['Ich muss das Teil austauschen.', 'I have to replace the part.', 'എനിക്ക് ആ പാർട്ട് മാറ്റണം.', 'ഇഷ് മുസ് ദാസ് ടൈൽ ഔസ്ടൗഷൻ'],
+      ['Wie lange dauert die Reparatur?', 'How long will the repair take?', 'റിപ്പയറിന് എത്ര സമയമെടുക്കും?', 'വീ ലാങെ ഡൗഎർട്ട് ഡീ റെപ്പാരാറ്റൂർ?'],
+      ['Die Maschine läuft wieder.', 'The machine is running again.', 'മെഷീൻ വീണ്ടും പ്രവർത്തിക്കുന്നു.', 'ഡീ മാഷീനെ ലോയ്ഫ്റ്റ് വീഡർ'],
+      ['Ich trage das ins System ein.', 'I’ll log it in the system.', 'ഞാൻ അത് സിസ്റ്റത്തിൽ രേഖപ്പെടുത്താം.', 'ഇഷ് ട്രാഗെ ദാസ് ഇൻസ് സിസ്റ്റേം ഐൻ'],
+      ['Wer hat Rufbereitschaft?', 'Who is on call?', 'ആരാണ് ഓൺ-കോൾ?', 'വേർ ഹാറ്റ് റൂഫ്ബെറൈറ്റ്ഷാഫ്റ്റ്?'],
+      ['Hast du kurz Zeit?', 'Have you got a minute?', 'ഒരു മിനിറ്റ് സമയമുണ്ടോ?', 'ഹാസ്റ്റ് ദു കുർട്സ് ട്സൈറ്റ്?'],
+    ],
+    dialogue: {
+      title: { en: 'A machine breaks down', ml: 'ഒരു മെഷീൻ തകരാറിലാകുമ്പോൾ' },
+      people: { me: 'You', other: 'Marco (shift lead)' },
+      lines: [
+        ['other', 'Hey, die Anlage in Halle drei steht!', 'Hey, the line in hall three is down!', 'ഹേയ്, ഹാൾ മൂന്നിലെ ലൈൻ നിന്നുപോയി!'],
+        ['me', 'Okay, welche Fehlermeldung kommt?', 'OK, what error message is showing?', 'ശരി, ഏത് എറർ മെസേജാണ് വരുന്നത്?'],
+        ['other', 'Irgendwas mit dem Sensor am Förderband.', 'Something with the sensor on the conveyor.', 'കൺവെയർ ബെൽറ്റിലെ സെൻസറുമായി ബന്ധപ്പെട്ട എന്തോ.'],
+        ['me', 'Ich schaue mir das an. Ist die Anlage abgeschaltet und gesichert?', 'I’ll take a look. Is the line switched off and locked out?', 'ഞാൻ നോക്കാം. ലൈൻ ഓഫ് ചെയ്ത് ലോക്ക് ചെയ്തിട്ടുണ്ടോ?'],
+        ['other', 'Ja, alles gesichert.', 'Yes, everything is locked out.', 'ഉണ്ട്, എല്ലാം ലോക്ക് ചെയ്തു.'],
+        ['me', 'Der Sensor ist kaputt. Wir brauchen ein Ersatzteil.', 'The sensor is broken. We need a spare part.', 'സെൻസർ കേടാണ്. നമുക്ക് ഒരു സ്പെയർ പാർട്ട് വേണം.'],
+        ['other', 'Wie lange dauert die Reparatur?', 'How long will the repair take?', 'റിപ്പയറിന് എത്ര സമയമെടുക്കും?'],
+        ['me', 'Ungefähr dreißig Minuten. Ich schreibe dir, wenn sie wieder läuft.', 'About thirty minutes. I’ll message you when it’s running again.', 'ഏകദേശം മുപ്പത് മിനിറ്റ്. വീണ്ടും പ്രവർത്തിച്ചു തുടങ്ങുമ്പോൾ ഞാൻ നിനക്ക് മെസേജ് അയക്കാം.'],
+        ['other', 'Super, danke!', 'Great, thanks!', 'കൊള്ളാം, നന്ദി!'],
+      ],
+    },
+    words: [
+      ['die Anlage', 'system / production line', 'സിസ്റ്റം / പ്രൊഡക്ഷൻ ലൈൻ'],
+      ['die Maschine', 'machine', 'മെഷീൻ'],
+      ['das Förderband', 'conveyor belt', 'കൺവെയർ ബെൽറ്റ്'],
+      ['die Störung', 'fault / malfunction', 'തകരാർ'],
+      ['der Stillstand', 'downtime', 'ഡൗൺടൈം'],
+      ['das Ersatzteil', 'spare part', 'സ്പെയർ പാർട്ട്'],
+      ['die Wartung', 'maintenance / servicing', 'മെയിന്റനൻസ്'],
+      ['die Instandhaltung', 'maintenance (department)', 'മെയിന്റനൻസ് വിഭാഗം'],
+      ['die Schutzbrille', 'safety glasses', 'സുരക്ഷാ കണ്ണട'],
+      ['kaputt', 'broken', 'കേടായ'],
+    ],
+  },
+
+  {
+    id: 'team-chat',
+    pack: true,
+    emoji: '💬',
+    de: 'Kollegen & Nachrichten',
+    en: 'Colleagues & messages',
+    ml: 'സഹപ്രവർത്തകരും മെസേജുകളും',
+    about: {
+      en: 'Short everyday lines for talking and messaging with colleagues: “I’ll do it”, “message me”, “got it”.',
+      ml: 'സഹപ്രവർത്തകരോട് സംസാരിക്കാനും മെസേജ് അയക്കാനും: “ഞാൻ ചെയ്യാം”, “മെസേജ് അയക്ക്”, “മനസ്സിലായി”.',
+    },
+    phrases: [
+      ['Ich schreibe dir.', 'I’ll message you.', 'ഞാൻ നിനക്ക് മെസേജ് അയക്കാം.', 'ഇഷ് ഷ്രൈബെ ദീർ'],
+      ['Schreib mir, wenn du fertig bist.', 'Message me when you’re done.', 'കഴിയുമ്പോൾ എനിക്ക് മെസേജ് അയക്ക്.', 'ഷ്രൈപ് മീർ, വെൻ ദു ഫെർട്ടിഷ് ബിസ്റ്റ്'],
+      ['Ruf mich an, wenn es ein Problem gibt.', 'Call me if there’s a problem.', 'എന്തെങ്കിലും പ്രശ്നമുണ്ടെങ്കിൽ എന്നെ വിളിക്ക്.', 'റൂഫ് മിഷ് അൻ, വെൻ എസ് ഐൻ പ്രോബ്ലേം ഗിപ്റ്റ്'],
+      ['Mach ich!', 'Will do!', 'ഞാൻ ചെയ്യാം!', 'മാഹ് ഇഷ്!', {
+        en: '“Mach ich!” is casual. With your boss you can say “Das mache ich gern.”',
+        ml: '“Mach ich!” സാധാരണ സംസാരത്തിന്. മേലധികാരിയോട് “Das mache ich gern.” എന്ന് പറയാം.',
+      }],
+      ['Alles klar!', 'Got it! / All right!', 'ശരി, മനസ്സിലായി!', 'അലസ് ക്ലാർ!'],
+      ['Kein Problem.', 'No problem.', 'കുഴപ്പമില്ല.', 'കൈൻ പ്രോബ്ലേം'],
+      ['Ich kümmere mich darum.', 'I’ll take care of it.', 'ഞാൻ അത് നോക്കിക്കോളാം.', 'ഇഷ് ക്യൂമെറെ മിഷ് ഡാറും'],
+      ['Das ist erledigt.', 'That’s done.', 'അത് കഴിഞ്ഞു.', 'ദാസ് ഇസ്റ്റ് എർലേഡിഗ്റ്റ്'],
+      ['Wer übernimmt das?', 'Who’s taking this over?', 'ഇത് ആരാണ് ഏറ്റെടുക്കുന്നത്?', 'വേർ യൂബർനിംറ്റ് ദാസ്?'],
+      ['Kannst du mir kurz helfen?', 'Can you help me for a moment?', 'ഒന്ന് സഹായിക്കാമോ?', 'കാൻസ്റ്റ് ദു മീർ കുർട്സ് ഹെൽഫൻ?'],
+      ['Kannst du das nochmal erklären?', 'Can you explain that again?', 'അത് ഒന്നുകൂടി വിശദീകരിക്കാമോ?', 'കാൻസ്റ്റ് ദു ദാസ് നോഹ്മാൽ എർക്ലേറൻ?'],
+      ['Ich bin unterwegs.', 'I’m on my way.', 'ഞാൻ വഴിയിലാണ്, വരുന്നു.', 'ഇഷ് ബിൻ ഉന്റർവെഗ്സ്'],
+      ['Ich bin in fünf Minuten da.', 'I’ll be there in five minutes.', 'അഞ്ച് മിനിറ്റിനുള്ളിൽ ഞാൻ എത്തും.', 'ഇഷ് ബിൻ ഇൻ ഫ്യൂൻഫ് മിനൂട്ടൻ ഡാ'],
+      ['Können wir die Schicht tauschen?', 'Can we swap shifts?', 'നമുക്ക് ഷിഫ്റ്റ് മാറാമോ?', 'ക്യോനൻ വീർ ഡീ ഷിഫ്റ്റ് ടൗഷൻ?'],
+      ['Gute Arbeit!', 'Good job!', 'നല്ല ജോലി!', 'ഗൂട്ടെ ആർബൈറ്റ്!'],
+      ['Wir sehen uns morgen!', 'See you tomorrow!', 'നാളെ കാണാം!', 'വീർ സേഎൻ ഉൻസ് മോർഗൻ!'],
+    ],
+    dialogue: {
+      title: { en: 'Chat with a colleague', ml: 'സഹപ്രവർത്തകനുമായി ചാറ്റ്' },
+      people: { me: 'You', other: 'Tobias (colleague)' },
+      lines: [
+        ['other', 'Hi! Kannst du heute die Wartung an Maschine fünf machen?', 'Hi! Can you do the maintenance on machine five today?', 'ഹായ്! ഇന്ന് മെഷീൻ അഞ്ചിന്റെ മെയിന്റനൻസ് ചെയ്യാമോ?'],
+        ['me', 'Ja, mach ich. Wann soll ich anfangen?', 'Yes, will do. When should I start?', 'ശരി, ചെയ്യാം. എപ്പോൾ തുടങ്ങണം?'],
+        ['other', 'Nach der Pause, so um zehn.', 'After the break, around ten.', 'ബ്രേക്ക് കഴിഞ്ഞ്, ഏകദേശം പത്ത് മണിക്ക്.'],
+        ['me', 'Alles klar. Ich schreibe dir, wenn ich fertig bin.', 'Got it. I’ll message you when I’m done.', 'ശരി. കഴിയുമ്പോൾ ഞാൻ മെസേജ് അയക്കാം.'],
+        ['other', 'Super. Ruf mich an, wenn es ein Problem gibt.', 'Great. Call me if there’s a problem.', 'കൊള്ളാം. എന്തെങ്കിലും പ്രശ്നമുണ്ടെങ്കിൽ വിളിക്ക്.'],
+        ['me', 'Das ist erledigt. Die Maschine läuft wieder.', 'That’s done. The machine is running again.', 'അത് കഴിഞ്ഞു. മെഷീൻ വീണ്ടും പ്രവർത്തിക്കുന്നു.'],
+        ['other', 'Gute Arbeit, danke!', 'Good job, thanks!', 'നല്ല ജോലി, നന്ദി!'],
+      ],
+    },
+    words: [
+      ['die Nachricht', 'message', 'മെസേജ് / സന്ദേശം'],
+      ['Bescheid sagen', 'to let someone know', 'അറിയിക്കുക'],
+      ['erledigen', 'to get done', 'ചെയ്തു തീർക്കുക'],
+      ['übernehmen', 'to take over', 'ഏറ്റെടുക്കുക'],
+      ['tauschen', 'to swap', 'മാറ്റുക / കൈമാറുക'],
+      ['der Schichtleiter', 'shift leader', 'ഷിഫ്റ്റ് ലീഡർ'],
+      ['die Pause', 'break', 'ഇടവേള'],
+      ['fertig', 'done / finished', 'കഴിഞ്ഞു'],
+    ],
+  },
+
+];
+
+// 🧠 Memory tricks for words (keyed by the German word)
+const TRICKS = {
+  'der Zug': { en: 'ziehen = to pull. The Zug is the thing that pulls the wagons.', ml: 'ziehen = വലിക്കുക. ബോഗികൾ വലിച്ചുകൊണ്ടുപോകുന്നത് = Zug (ട്രെയിൻ).' },
+  'der Bahnhof': { en: 'Bahn (railway) + Hof (yard) = railway yard → station.', ml: 'Bahn (റെയിൽ) + Hof (മുറ്റം) = റെയിൽ മുറ്റം → സ്റ്റേഷൻ.' },
+  'das Gleis': { en: 'Gleis sounds like “glides” — the train glides along the track.', ml: 'Gleis ≈ “ഗ്ലൈഡ്” — ട്രെയിൻ പാളത്തിലൂടെ തെന്നി നീങ്ങുന്നു.' },
+  'die Fahrkarte': { en: 'fahren (to travel) + Karte (card) = travel card → ticket.', ml: 'fahren (യാത്ര) + Karte (കാർഡ്) = യാത്രാ കാർഡ് → ടിക്കറ്റ്.' },
+  'die Verspätung': { en: 'spät = late. Ver-SPÄT-ung = “the being late” → delay.', ml: 'spät = വൈകി. Ver-SPÄT-ung = വൈകൽ.' },
+  'umsteigen': { en: 'um (change) + steigen (climb) = climb into another train.', ml: 'um (മാറി) + steigen (കയറുക) = മാറിക്കയറുക.' },
+  'die Kasse': { en: 'Kasse sounds like “cash” → where you pay cash.', ml: 'Kasse ≈ “ക്യാഷ്” → ക്യാഷ് കൗണ്ടർ.' },
+  'teuer': { en: 'teuer sounds like “toy-er” — toys are always expensive!', ml: 'teuer (ടോയർ) ≈ “ടോയ്” — ടോയ്‌സിന് എപ്പോഴും വില കൂടുതലാണ്!' },
+  'günstig': { en: 'günstig ≈ “gün-stick” — a stick is cheap.', ml: 'günstig ≈ “ഗ്യൂൻ-സ്റ്റിക്” — ഒരു വടിക്ക് വില കുറവ്.' },
+  'die Rechnung': { en: 'rechnen = to calculate → the Rechnung is the calculation = bill.', ml: 'rechnen = കണക്കുകൂട്ടുക → Rechnung = കണക്ക് = ബിൽ.' },
+  'das Trinkgeld': { en: 'Trink (drink) + Geld (money) = “drink money” → tip.', ml: 'Trink (കുടി) + Geld (പണം) = “ചായക്കാശ്” → ടിപ്പ്.' },
+  'lecker': { en: 'lecker ≈ “lick” — so tasty you lick your fingers!', ml: 'lecker ≈ “ലിക്ക്” — വിരൽ നക്കുന്നത്ര രുചി!' },
+  'scharf': { en: 'scharf ≈ sharp → a sharp taste = spicy.', ml: 'scharf ≈ “ഷാർപ്പ്” → മൂർച്ചയുള്ള രുചി = എരിവ്.' },
+  'die Heizung': { en: 'heiß = hot → Heizung makes it hot = heating.', ml: 'heiß = ചൂട് → ചൂടാക്കുന്നത് = Heizung.' },
+  'der Schlüssel': { en: 'schließen = to lock → Schlüssel = the locker = key.', ml: 'schließen = പൂട്ടുക → പൂട്ടുന്നത് = Schlüssel (താക്കോൽ).' },
+  'die Miete': { en: 'Miete ≈ “meet” — you meet the landlord’s bank every month.', ml: 'Miete ≈ “മീറ്റ്” — എല്ലാ മാസവും വാടക കൊടുക്കാൻ വീട്ടുടമയെ കാണുന്നു.' },
+  'krank': { en: 'krank ≈ “cranky” — you feel cranky when you’re sick.', ml: 'krank ≈ “ക്രാങ്കി” — അസുഖം വന്നാൽ ദേഷ്യം വരും.' },
+  'die Apotheke': { en: 'Apotheke ≈ “apothecary”, the old English word for pharmacy.', ml: 'Apotheke ≈ “അപ്പോത്തിക്കരി” — പഴയ ഇംഗ്ലീഷിൽ ഫാർമസി.' },
+  'die Unterschrift': { en: 'unter (under) + Schrift (writing) = writing at the bottom → signature.', ml: 'unter (താഴെ) + Schrift (എഴുത്ത്) = താഴെയുള്ള എഴുത്ത് → ഒപ്പ്.' },
+  'der Krankenwagen': { en: 'Kranken (sick people) + Wagen (car) = sick-car → ambulance.', ml: 'Kranken (രോഗികൾ) + Wagen (വണ്ടി) = രോഗി വണ്ടി → ആംബുലൻസ്.' },
+  'die Haltestelle': { en: 'halten (stop) + Stelle (place) = stopping place.', ml: 'halten (നിർത്തുക) + Stelle (സ്ഥലം) = നിർത്തുന്ന സ്ഥലം.' },
+  'links': { en: 'Links = Left — both have an L.', ml: 'Links = Left — രണ്ടിലും L ഉണ്ട്.' },
+  'rechts': { en: 'Rechts = Right — both have an R.', ml: 'Rechts = Right — രണ്ടിലും R ഉണ്ട്.' },
+  'morgen': { en: 'morgen = tomorrow, Morgen = morning. Tomorrow morning = “morgen früh”.', ml: 'morgen = നാളെ, Morgen = രാവിലെ. നാളെ രാവിലെ = “morgen früh”.' },
+  'gestern': { en: 'gestern ≈ yesterday — both start with a “ye/ge” sound.', ml: 'gestern ≈ yesterday — രണ്ടും ഒരുപോലെ തുടങ്ങുന്നു.' },
+  'jetzt': { en: 'jetzt sounds like “jet” — a jet goes NOW!', ml: 'jetzt ≈ “ജെറ്റ്” — ജെറ്റ് ഉടനെ പോകും = ഇപ്പോൾ!' },
+  'das Gehalt': { en: 'Gehalt ≈ “get-hold” — the money you get and hold each month.', ml: 'Gehalt ≈ “ഗെറ്റ്-ഹോൾഡ്” — എല്ലാ മാസവും കിട്ടുന്ന പണം.' },
+  'der Bildschirm': { en: 'Bild (picture) + Schirm (screen) = picture screen.', ml: 'Bild (ചിത്രം) + Schirm (സ്ക്രീൻ) = സ്ക്രീൻ.' },
+  'die Überstunden': { en: 'über (over) + Stunden (hours) = over-hours → overtime.', ml: 'über (കൂടുതൽ) + Stunden (മണിക്കൂറുകൾ) = ഓവർടൈം.' },
+  'das Ersatzteil': { en: 'Ersatz (replacement) + Teil (part) = spare part.', ml: 'Ersatz (പകരം) + Teil (ഭാഗം) = പകരം വയ്ക്കുന്ന ഭാഗം.' },
+  'die Störung': { en: 'stören = to disturb → Störung = something disturbing the machine = fault.', ml: 'stören = ശല്യപ്പെടുത്തുക → Störung = മെഷീനിലെ തകരാർ.' },
+  'der Stillstand': { en: 'still + Stand = standing still → downtime.', ml: 'still (അനങ്ങാതെ) + Stand (നിൽപ്പ്) = നിന്നുപോകൽ → ഡൗൺടൈം.' },
+  'das Förderband': { en: 'fördern (carry forward) + Band (belt) = conveyor belt.', ml: 'fördern (മുന്നോട്ട് കൊണ്ടുപോകുക) + Band (ബെൽറ്റ്) = കൺവെയർ ബെൽറ്റ്.' },
+  'die Wartung': { en: 'warten = to wait — the line has to wait during Wartung (maintenance).', ml: 'warten = കാത്തിരിക്കുക — മെയിന്റനൻസ് സമയത്ത് ലൈൻ കാത്തിരിക്കണം.' },
+  'die Schutzbrille': { en: 'Schutz (protection) + Brille (glasses) = safety glasses.', ml: 'Schutz (സംരക്ഷണം) + Brille (കണ്ണട) = സുരക്ഷാ കണ്ണട.' },
+  'kaputt': { en: 'kaputt sounds like “ka-put” — it went “put!” and broke.', ml: 'kaputt ≈ “കപുട്ട്” — “പുട്ട്!” എന്ന ശബ്ദത്തോടെ കേടായി.' },
+  'der Schichtleiter': { en: 'Schicht (shift) + Leiter (leader) = shift leader.', ml: 'Schicht (ഷിഫ്റ്റ്) + Leiter (നേതാവ്) = ഷിഫ്റ്റ് ലീഡർ.' },
+  'erledigen': { en: 'ledig = free → erledigen = get free of a task = get it done.', ml: 'ledig = സ്വതന്ത്രം → erledigen = ജോലി തീർത്ത് സ്വതന്ത്രമാകുക.' },
+  'übernehmen': { en: 'über (over) + nehmen (take) = take over.', ml: 'über (മുകളിൽ) + nehmen (എടുക്കുക) = ഏറ്റെടുക്കുക.' },
+  'fertig': { en: 'Fertig and Finished both start with F.', ml: 'Fertig, Finished — രണ്ടും F-ൽ തുടങ്ങുന്നു.' },
+};
+
+export const GENDER_RULES = [
+  { en: 'Words ending in -ung, -heit, -keit, -ion are always DIE: die Wartung, die Störung, die Station.', ml: '-ung, -heit, -keit, -ion എന്നിവയിൽ അവസാനിക്കുന്ന വാക്കുകൾ എപ്പോഴും DIE: die Wartung, die Störung.' },
+  { en: 'Words ending in -chen or -lein are always DAS: das Mädchen, das Brötchen.', ml: '-chen, -lein എന്നിവയിൽ അവസാനിക്കുന്നവ എപ്പോഴും DAS: das Mädchen, das Brötchen.' },
+  { en: 'Days, months and seasons are DER: der Montag, der Januar, der Sommer.', ml: 'ദിവസങ്ങൾ, മാസങ്ങൾ, ഋതുക്കൾ DER: der Montag, der Januar.' },
+  { en: 'Most words ending in -e are DIE: die Maschine, die Pause, die Kasse.', ml: '-e-ൽ അവസാനിക്കുന്ന മിക്ക വാക്കുകളും DIE: die Maschine, die Pause.' },
+  { en: 'In compound words, the LAST word decides: das Ersatz + das Teil → das Ersatzteil.', ml: 'കൂട്ടുവാക്കുകളിൽ അവസാനത്തെ വാക്ക് തീരുമാനിക്കും: das Teil → das Ersatzteil.' },
 ];
 
 export const scenarios = raw.map((s) => ({
@@ -548,7 +835,7 @@ export const scenarios = raw.map((s) => ({
     id: `${s.id}-p${i}`, kind: 'phrase', scenario: s.id, de, en, ml, pron, tip,
   })),
   words: s.words.map(([de, en, ml], i) => ({
-    id: `${s.id}-w${i}`, kind: 'word', scenario: s.id, de, en, ml,
+    id: `${s.id}-w${i}`, kind: 'word', scenario: s.id, de, en, ml, trick: TRICKS[de],
   })),
   dialogue: {
     ...s.dialogue,
@@ -562,7 +849,23 @@ export const allWords = scenarios.flatMap((s) => s.words);
 export const allItems = [...allPhrases, ...allWords];
 export const itemById = Object.fromEntries(allItems.map((i) => [i.id, i]));
 
-export function deckItems(deck) {
+export const JOBS = [
+  { id: 'factory', emoji: '🏭', en: 'Production / maintenance', ml: 'പ്രൊഡക്ഷൻ / മെയിന്റനൻസ്', topics: ['factory', 'team-chat', 'work', 'phone'] },
+  { id: 'nurse', emoji: '🏥', en: 'Nurse / carer', ml: 'നഴ്സ് / കെയർഗിവർ', topics: ['nursing', 'team-chat', 'doctor', 'work'] },
+  { id: 'it', emoji: '💻', en: 'IT / office', ml: 'ഐടി / ഓഫീസ്', topics: ['office-it', 'team-chat', 'work', 'phone'] },
+  { id: 'student', emoji: '🎓', en: 'Student', ml: 'വിദ്യാർത്ഥി', topics: ['basics', 'office', 'home', 'cafe'] },
+  { id: 'seeker', emoji: '🔎', en: 'Looking for a job', ml: 'ജോലി അന്വേഷിക്കുന്നു', topics: ['basics', 'phone', 'office', 'work'] },
+  { id: 'other', emoji: '🧰', en: 'Other job', ml: 'മറ്റ് ജോലി', topics: ['basics', 'work', 'train', 'shopping'] },
+];
+
+export function searchItems(q, limit = 20) {
+  const n = q.trim().toLowerCase();
+  if (n.length < 2) return [];
+  return allItems.filter((i) => [i.de, i.en, i.ml].some((t) => t.toLowerCase().includes(n))).slice(0, limit);
+}
+
+export function deckItems(deck, favs = {}) {
+  if (deck === 'favs') return allItems.filter((i) => favs[i.id]);
   if (!deck || deck === 'all') return allItems;
   const s = scenarioById[deck];
   return s ? [...s.phrases, ...s.words] : allItems;

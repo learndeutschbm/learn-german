@@ -4,9 +4,10 @@ import { load, save, todayStr, addDays, nextReview, speak } from './lib.js';
 const SETTINGS_KEY = 'dd.settings.v1';
 const PROGRESS_KEY = 'dd.progress.v1';
 
-const defaultSettings = { lang: 'both', pron: true, rate: 0.9, voice: '', goal: 10 };
+const defaultSettings = { lang: 'both', pron: true, rate: 0.9, voice: '', goal: 10, name: '', job: '', topics: [], onboarded: false, last: '' };
 const defaultProgress = {
   learned: {},
+  favs: {},
   srs: {},
   streak: { last: '', count: 0, best: 0 },
   daily: { date: '', count: 0 },
@@ -55,9 +56,18 @@ export function StoreProvider({ children }) {
     });
   }, []);
 
+  const toggleFav = useCallback((id) => {
+    setProgress((p) => {
+      const favs = { ...(p.favs || {}) };
+      if (favs[id]) delete favs[id];
+      else favs[id] = true;
+      return { ...p, favs };
+    });
+  }, []);
+
   const recordPractice = useCallback(() => setProgress((p) => bumpActivity(p)), []);
 
-  const resetProgress = useCallback(() => setProgress(defaultProgress), []);
+  const resetProgress = useCallback(() => setProgress((p) => ({ ...defaultProgress, favs: p.favs || {} })), []);
 
   const say = useCallback(
     (text, opts = {}) => speak(text, { rate: settings.rate, voiceName: settings.voice, ...opts }),
@@ -65,8 +75,8 @@ export function StoreProvider({ children }) {
   );
 
   const value = useMemo(
-    () => ({ settings, setSettings, progress, toggleLearned, review, recordPractice, resetProgress, say }),
-    [settings, setSettings, progress, toggleLearned, review, recordPractice, resetProgress, say]
+    () => ({ settings, setSettings, progress, toggleLearned, toggleFav, review, recordPractice, resetProgress, say }),
+    [settings, setSettings, progress, toggleLearned, toggleFav, review, recordPractice, resetProgress, say]
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

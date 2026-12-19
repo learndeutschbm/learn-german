@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStore, Trans } from './store.jsx';
+import { sharePhrase } from './share.jsx';
 import { ttsSupported, srSupported, listenGerman, matchScore, stopSpeaking, articleOf } from './lib.js';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -87,6 +88,18 @@ export function MicResult({ mic }) {
   );
 }
 
+export function Trick({ trick }) {
+  const [open, setOpen] = useState(false);
+  return open ? (
+    <div className="trick" onClick={() => setOpen(false)}>
+      <span className="tip-icon">🧠</span>
+      <Trans en={trick.en} ml={trick.ml} />
+    </div>
+  ) : (
+    <button className="trick-btn" onClick={() => setOpen(true)}>🧠 Memory trick · ഓർമ്മ സൂത്രം</button>
+  );
+}
+
 export function Tip({ tip }) {
   return (
     <div className="tip">
@@ -96,8 +109,9 @@ export function Tip({ tip }) {
   );
 }
 
-export function PhraseCard({ item }) {
-  const { settings, progress, toggleLearned } = useStore();
+export function PhraseCard({ item, showTopic = false }) {
+  const { settings, progress, toggleLearned, toggleFav } = useStore();
+  const fav = !!progress.favs?.[item.id];
   const mic = useMic(item.de);
   const learned = !!progress.learned[item.id];
   return (
@@ -120,7 +134,12 @@ export function PhraseCard({ item }) {
         <button className={`chip ${learned ? 'chip-on' : ''}`} onClick={() => toggleLearned(item.id)}>
           {learned ? '✓ Learned' : 'Mark as learned'}
         </button>
+        <button className={`chip ${fav ? 'chip-fav' : ''}`} onClick={() => toggleFav(item.id)} aria-label="Save phrase">
+          {fav ? '★ Saved' : '☆ Save'}
+        </button>
+        <button className="chip" onClick={() => sharePhrase(item)} aria-label="Share phrase">↗ Share</button>
       </div>
+      {showTopic && <a className="link small" href={`#/lesson/${item.scenario}`}>Open topic →</a>}
       <MicResult mic={mic} />
     </div>
   );
@@ -145,15 +164,20 @@ export function GermanWord({ text }) {
 }
 
 export function WordRow({ item }) {
-  const { progress, toggleLearned } = useStore();
+  const { progress, toggleLearned, toggleFav } = useStore();
   const learned = !!progress.learned[item.id];
+  const fav = !!progress.favs?.[item.id];
   return (
     <div className={`word-row ${learned ? 'learned' : ''}`}>
       <div className="grow">
         <div className="de word" lang="de"><GermanWord text={item.de} /></div>
         <Trans en={item.en} ml={item.ml} className="inline" />
+        {item.trick && <Trick trick={item.trick} />}
       </div>
       <PlayButtons text={item.de} small />
+      <button className={`star ${fav ? 'on' : ''}`} onClick={() => toggleFav(item.id)} aria-label="Save word">
+        {fav ? '★' : '☆'}
+      </button>
       <button className={`check ${learned ? 'on' : ''}`} onClick={() => toggleLearned(item.id)} aria-label="Mark as learned">
         ✓
       </button>
@@ -162,7 +186,8 @@ export function WordRow({ item }) {
 }
 
 export function DialogueView({ dialogue }) {
-  const { say, recordPractice } = useStore();
+  const { say, recordPractice, settings } = useStore();
+  const whoName = (who) => (who === 'me' && settings.name ? `You (${settings.name})` : dialogue.people[who]);
   const [roleplay, setRoleplay] = useState(false);
   const [revealed, setRevealed] = useState({});
   const [active, setActive] = useState(-1);
@@ -249,7 +274,7 @@ export function DialogueView({ dialogue }) {
               className={`bubble ${me ? 'me' : ''} ${active === i ? 'active' : ''}`}
               onClick={() => (hidden ? setRevealed((r) => ({ ...r, [i]: true })) : say(l.de, { alt: me }))}
             >
-              <div className="who">{dialogue.people[l.who]}</div>
+              <div className="who">{whoName(l.who)}</div>
               {hidden ? (
                 <div className="de hidden-line">{active === i ? '🎤 Your turn! / നിങ്ങളുടെ ഊഴം!' : 'Tap to reveal / കാണാൻ ടാപ്പ് ചെയ്യൂ'}</div>
               ) : (
