@@ -13,6 +13,7 @@ const defaultProgress = {
   units: {},
   tests: {},
   custom: [],
+  sessions: {},
   streak: { last: '', count: 0, best: 0 },
   daily: { date: '', count: 0 },
   xp: 0,
@@ -98,6 +99,10 @@ export function StoreProvider({ children }) {
     setProgress((p) => ({ ...p, custom: (p.custom || []).filter((c) => c.id !== id) }));
   }, []);
 
+  const finishSession = useCallback(() => {
+    setProgress((p) => ({ ...p, sessions: { ...(p.sessions || {}), [todayStr()]: true } }));
+  }, []);
+
   const recordPractice = useCallback(() => setProgress((p) => bumpActivity(p)), []);
 
   const resetProgress = useCallback(() => setProgress((p) => ({ ...defaultProgress, favs: p.favs || {}, custom: p.custom || [] })), []);
@@ -108,8 +113,8 @@ export function StoreProvider({ children }) {
   );
 
   const value = useMemo(
-    () => ({ settings, setSettings, progress, toggleLearned, toggleFav, review, recordPractice, resetProgress, say, setUnitScore, setTestScore, addCustom, removeCustom }),
-    [settings, setSettings, progress, toggleLearned, toggleFav, review, recordPractice, resetProgress, say, setUnitScore, setTestScore, addCustom, removeCustom]
+    () => ({ settings, setSettings, progress, toggleLearned, toggleFav, review, recordPractice, resetProgress, say, setUnitScore, setTestScore, addCustom, removeCustom, finishSession }),
+    [settings, setSettings, progress, toggleLearned, toggleFav, review, recordPractice, resetProgress, say, setUnitScore, setTestScore, addCustom, removeCustom, finishSession]
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

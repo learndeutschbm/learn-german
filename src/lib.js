@@ -158,6 +158,20 @@ export function matchScore(target, heard) {
   return hit / t.length;
 }
 
+// Per-word result for colouring: [{ w: 'Ich', ok: true }, …]
+export function wordDiff(target, heard) {
+  const h = new Set(norm(heard || ''));
+  return target
+    .split('/')[0]
+    .replace(/\(.*?\)/g, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => {
+      const n = norm(w);
+      return { w, ok: n.length === 0 || n.every((x) => h.has(x)) };
+    });
+}
+
 // ---------- article colours ----------
 export function articleOf(de) {
   const m = /^(der|die|das)\s/i.exec(de);

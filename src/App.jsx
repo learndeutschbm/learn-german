@@ -9,6 +9,7 @@ import { MatchGame, GapGame, fadingCount } from './games.jsx';
 import { Course, Unit, LevelTest, CourseCard } from './course.jsx';
 import { NumbersTrainer } from './numbers.jsx';
 import { MyPhrases } from './mine.jsx';
+import { TodayLesson, TodayButton } from './today.jsx';
 import { LevelBar, StreakWarning, Celebration, useAppBadge, ReminderCard, ThemeToggle, AppearanceCard } from './motivation.jsx';
 import { todayStr, dayIndex, shuffle, sample, greeting, stopSpeaking, germanVoices, ttsSupported, srSupported } from './lib.js';
 
@@ -58,6 +59,7 @@ function Shell() {
   else if (parts[0] === 'test') page = <LevelTest key={route} level={parts[1]} />;
   else if (parts[0] === 'numbers') page = <NumbersTrainer />;
   else if (parts[0] === 'mine') page = <MyPhrases />;
+  else if (parts[0] === 'today') page = <TodayLesson key={route} />;
   else page = <Home />;
 
   const tab = ['practice', 'cards', 'quiz', 'listen', 'saved', 'match', 'gap', 'boost', 'mine'].includes(parts[0])
@@ -141,8 +143,9 @@ function Home() {
           <ProgressBar value={done} max={settings.goal} />
         </div>
         <LevelBar />
+        <TodayButton />
         <div className="hero-actions">
-          <a className="btn primary" href="#/cards/all">
+          <a className="btn" href="#/cards/all">
             {dueCount ? `Review ${dueCount} card${dueCount === 1 ? '' : 's'}` : 'Start flashcards'}
           </a>
           <a className="btn" href="#/quiz/all">Quick quiz</a>

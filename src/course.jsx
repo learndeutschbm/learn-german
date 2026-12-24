@@ -102,7 +102,7 @@ export function Course() {
   );
 }
 
-function Exercise({ q, opts, en, onAnswer, answered, index }) {
+export function Exercise({ q, opts, en, onAnswer, answered, index }) {
   const { say } = useStore();
   const options = useMemo(() => shuffle(opts), [opts]);
   const [picked, setPicked] = useState(null);

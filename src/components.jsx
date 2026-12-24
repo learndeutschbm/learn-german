@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStore, Trans } from './store.jsx';
 import { sharePhrase } from './share.jsx';
-import { ttsSupported, srSupported, listenGerman, matchScore, stopSpeaking, articleOf } from './lib.js';
+import { ttsSupported, srSupported, listenGerman, matchScore, stopSpeaking, articleOf, wordDiff } from './lib.js';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -62,7 +62,7 @@ export function useMic(target) {
       setState(e.message === 'not-allowed' ? 'denied' : 'nothing');
     }
   };
-  return { start, state, heard, score, reset: () => setState('idle') };
+  return { start, state, heard, score, target, reset: () => setState('idle') };
 }
 
 export function MicResult({ mic }) {
@@ -75,7 +75,12 @@ export function MicResult({ mic }) {
   const ok = mic.score >= 0.5;
   return (
     <div className={`mic-result ${good ? 'good' : ok ? 'ok' : 'bad'}`}>
-      <div className="heard">
+      <div className="word-check" lang="de">
+        {wordDiff(mic.target, mic.heard).map((x, i) => (
+          <span key={i} className={x.ok ? 'w-ok' : 'w-miss'}>{x.w}</span>
+        ))}
+      </div>
+      <div className="heard small">
         <span className="muted">You said / നിങ്ങൾ പറഞ്ഞത്:</span> “{mic.heard}”
       </div>
       <strong>{good ? 'Sehr gut! 🎉' : ok ? 'Fast! Almost there 💪' : 'Noch einmal! Try again 🔁'}</strong>
@@ -84,6 +89,87 @@ export function MicResult({ mic }) {
         en={good ? 'Perfect pronunciation.' : ok ? 'Most words were right. Listen again and repeat.' : 'Listen with 🐢 and try once more.'}
         ml={good ? 'ഉച്ചാരണം മികച്ചതാണ്.' : ok ? 'മിക്ക വാക്കുകളും ശരിയാണ്. വീണ്ടും കേട്ട് ആവർത്തിക്കൂ.' : '🐢 ഉപയോഗിച്ച് കേട്ട് വീണ്ടും ശ്രമിക്കൂ.'}
       />
+      {!good && <div className="small muted">🟥 Red words = practise these · ചുവന്ന വാക്കുകൾ വീണ്ടും പരിശീലിക്കൂ</div>}
+    </div>
+  );
+}
+
+// ---------- Record yourself & compare with the German voice ----------
+export const recSupported = typeof window !== 'undefined' && !!window.MediaRecorder && !!navigator.mediaDevices?.getUserMedia;
+
+export function Recorder({ text, compact = false }) {
+  const { say } = useStore();
+  const [state, setState] = useState('idle'); // idle | rec | ready | denied
+  const [url, setUrl] = useState(null);
+  const recRef = useRef(null);
+  const timerRef = useRef(null);
+  const audioRef = useRef(null);
+
+  useEffect(() => () => {
+    clearTimeout(timerRef.current);
+    try { recRef.current?.stream?.getTracks().forEach((t) => t.stop()); } catch { /* ignore */ }
+  }, []);
+  useEffect(() => () => url && URL.revokeObjectURL(url), [url]);
+  if (!recSupported) return null;
+
+  const start = async () => {
+    stopSpeaking();
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mr = new MediaRecorder(stream);
+      const chunks = [];
+      mr.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+      mr.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' });
+        setUrl((old) => {
+          if (old) URL.revokeObjectURL(old);
+          return URL.createObjectURL(blob);
+        });
+        setState('ready');
+      };
+      recRef.current = mr;
+      mr.start();
+      setState('rec');
+      timerRef.current = setTimeout(() => mr.state === 'recording' && mr.stop(), 4000 + text.length * 80);
+    } catch {
+      setState('denied');
+    }
+  };
+  const stop = () => {
+    clearTimeout(timerRef.current);
+    if (recRef.current?.state === 'recording') recRef.current.stop();
+  };
+  const playMine = () =>
+    new Promise((resolve) => {
+      if (!url) return resolve();
+      const a = audioRef.current || new Audio();
+      audioRef.current = a;
+      a.src = url;
+      a.onended = resolve;
+      a.onerror = resolve;
+      a.play().catch(resolve);
+    });
+  const compare = async () => {
+    await say(text);
+    await new Promise((r) => setTimeout(r, 300));
+    await playMine();
+  };
+
+  return (
+    <div className={`recorder ${compact ? 'compact' : ''}`}>
+      {state === 'rec' ? (
+        <button className="chip chip-rec" onClick={stop}>■ Stop recording</button>
+      ) : (
+        <button className="chip" onClick={start}>⏺ {state === 'ready' ? 'Record again' : 'Record me'}</button>
+      )}
+      {state === 'ready' && (
+        <>
+          <button className="chip" onClick={playMine}>▶ My voice</button>
+          <button className="chip chip-on" onClick={compare}>🔁 Compare</button>
+        </>
+      )}
+      {state === 'denied' && <span className="small bad-text">Allow the microphone to record. · മൈക്ക് അനുവദിക്കൂ.</span>}
     </div>
   );
 }
@@ -139,7 +225,8 @@ export function PhraseCard({ item, showTopic = false }) {
         </button>
         <button className="chip" onClick={() => sharePhrase(item)} aria-label="Share phrase">↗ Share</button>
       </div>
-      {showTopic && <a className="link small" href={`#/lesson/${item.scenario}`}>Open topic →</a>}
+      <Recorder text={item.de} />
+      {showTopic && <a className="link small" href={item.scenario === 'mine' ? '#/mine' : `#/lesson/${item.scenario}`}>Open topic →</a>}
       <MicResult mic={mic} />
     </div>
   );

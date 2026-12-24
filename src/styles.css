@@ -481,3 +481,27 @@ input[type='range'] { accent-color: var(--accent); }
 .mine-item { margin-bottom: 10px; }
 .mine-item .card { margin-bottom: 2px; }
 .danger-link { border: 0; background: transparent; color: var(--bad); padding: 2px 6px; }
+
+/* v6: today's lesson + voice */
+.today-btn { display: flex; align-items: center; gap: 14px; padding: 14px 16px; margin: 0 0 10px; border-radius: 16px; color: #fff; background: linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 60%, #000)); box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent); }
+.today-btn b { display: block; font-size: 1.08rem; }
+.today-btn small { display: block; opacity: 0.9; font-size: 0.78rem; }
+.today-btn.done { background: linear-gradient(120deg, var(--good), color-mix(in srgb, var(--good) 60%, #000)); box-shadow: none; }
+.today-play { width: 46px; height: 46px; flex: none; border-radius: 50%; background: rgba(255,255,255,0.22); display: grid; place-items: center; font-size: 1.3rem; font-weight: 900; animation: zap 2.6s ease-in-out infinite; }
+.today-btn.done .today-play { animation: none; }
+.steps { display: flex; gap: 8px; justify-content: center; margin: 10px 0 4px; }
+.step-dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); border: 2px solid var(--line); font-size: 1.1rem; opacity: 0.55; }
+.step-dot.on { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+.step-dot.done { opacity: 1; border-color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--card)); }
+.step-title { text-align: center; margin: 8px 0 2px; }
+.step-title small { display: block; font-size: 0.8rem; font-weight: 500; color: var(--muted); }
+.steps + .step-title + p { text-align: center; }
+.grades.two { grid-template-columns: 1fr 1fr; }
+.learn-card .de.big { font-size: 1.5rem; }
+.learn-howto { margin: 12px 0 4px; padding: 8px 10px; border-radius: 10px; background: var(--soft); }
+.recorder { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+.word-check { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; font-weight: 700; font-size: 1.02rem; }
+.word-check span { padding: 2px 8px; border-radius: 8px; }
+.w-ok { background: color-mix(in srgb, var(--good) 20%, transparent); color: var(--good); }
+.w-miss { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); text-decoration: underline wavy; }
+.step-dot { flex: none; line-height: 1; overflow: hidden; padding: 0; }
