@@ -560,3 +560,14 @@ input[type='range'] { accent-color: var(--accent); }
 .palace-big { font-size: 4rem; }
 .imagine { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--gold) 16%, transparent); }
 .imagine .trans { margin-top: 2px; }
+
+/* v8: tricks */
+.duo.trio { grid-template-columns: repeat(3, 1fr); }
+.duo.trio .duo-card { padding: 12px 10px; }
+.duo.trio .duo-card b { font-size: 0.86rem; line-height: 1.2; }
+.trick-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.trick-head h3 { margin: 0; }
+.trick-num { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 800; font-size: 0.8rem; }
+.trick-emoji { font-size: 1.6rem; }
+.trick-card .trans { margin-top: 2px; }
+.trick-examples { margin-top: 8px; border-top: 1px solid var(--line); }

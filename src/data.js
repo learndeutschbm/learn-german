@@ -1064,6 +1064,177 @@ const raw = [
     ],
   },
 
+  {
+    id: 'daily',
+    emoji: '🌤️',
+    de: 'Alltag',
+    en: 'Everyday life',
+    ml: 'ദൈനംദിന ജീവിതം',
+    about: {
+      en: 'Short sentences you use every single day: feelings, reactions, wishes and small talk.',
+      ml: 'എല്ലാ ദിവസവും ഉപയോഗിക്കുന്ന ചെറിയ വാക്യങ്ങൾ: വികാരങ്ങൾ, പ്രതികരണങ്ങൾ, ആശംസകൾ, കുശലം.',
+    },
+    phrases: [
+      ['Wie war dein Tag?', 'How was your day?', 'നിന്റെ ദിവസം എങ്ങനെയുണ്ടായിരുന്നു?', 'വീ വാർ ഡൈൻ ടാക്?'],
+      ['Ich bin müde.', 'I’m tired.', 'എനിക്ക് ക്ഷീണമുണ്ട്.', 'ഇഷ് ബിൻ മ്യൂഡെ'],
+      ['Ich habe Hunger.', 'I’m hungry.', 'എനിക്ക് വിശക്കുന്നു.', 'ഇഷ് ഹാബെ ഹുങ്ങർ'],
+      ['Mir ist kalt.', 'I’m cold.', 'എനിക്ക് തണുക്കുന്നു.', 'മീർ ഇസ്റ്റ് കാൾട്ട്', {
+        en: 'Say “Mir ist kalt”, not “Ich bin kalt” — that means you are a cold-hearted person!',
+        ml: '“Mir ist kalt” എന്ന് പറയുക, “Ich bin kalt” അല്ല — അതിന് “ഞാൻ കഠിനഹൃദയനാണ്” എന്നാണ് അർത്ഥം!',
+      }],
+      ['Es regnet schon wieder.', 'It’s raining again.', 'വീണ്ടും മഴ പെയ്യുന്നു.', 'എസ് രേഗ്നെറ്റ് ഷോൺ വീഡർ'],
+      ['Genau!', 'Exactly!', 'അതുതന്നെ! / കൃത്യം!', 'ഗെനൗ!'],
+      ['Echt?', 'Really?', 'ശരിക്കും?', 'എഹ്റ്റ്?'],
+      ['Keine Ahnung.', 'No idea.', 'ഒരു ഐഡിയയുമില്ല.', 'കൈനെ ആനുങ്'],
+      ['Das macht nichts.', 'No worries. / It doesn’t matter.', 'സാരമില്ല.', 'ദാസ് മാഹ്റ്റ് നിഷ്റ്റ്സ്'],
+      ['Ich habe keine Lust.', 'I don’t feel like it.', 'എനിക്ക് താൽപ്പര്യമില്ല.', 'ഇഷ് ഹാബെ കൈനെ ലുസ്റ്റ്'],
+      ['Lass uns am Wochenende etwas machen.', 'Let’s do something at the weekend.', 'വാരാന്ത്യത്തിൽ നമുക്ക് എന്തെങ്കിലും ചെയ്യാം.', 'ലാസ് ഉൻസ് ആം വോഹൻഎൻഡെ എറ്റ്വാസ് മാഹൻ'],
+      ['Ich muss noch einkaufen.', 'I still have to go shopping.', 'എനിക്ക് ഇനിയും സാധനങ്ങൾ വാങ്ങാനുണ്ട്.', 'ഇഷ് മുസ് നോഹ് ഐൻകൗഫൻ'],
+      ['Guten Appetit!', 'Enjoy your meal!', 'നന്നായി കഴിക്കൂ!', 'ഗൂട്ടൻ അപ്പെറ്റീറ്റ്!', {
+        en: 'Germans say this before eating together — in the canteen too.',
+        ml: 'ഒരുമിച്ച് കഴിക്കുന്നതിന് മുമ്പ് ഇത് പറയും — കാന്റീനിലും.',
+      }],
+      ['Gute Besserung!', 'Get well soon!', 'വേഗം സുഖമാകട്ടെ!', 'ഗൂട്ടെ ബെസെറുങ്!'],
+      ['Herzlichen Glückwunsch zum Geburtstag!', 'Happy birthday!', 'ജന്മദിനാശംസകൾ!', 'ഹെർട്സ്ലിഷൻ ഗ്ലൂക്ക്-വുൻഷ് ട്സും ഗെബുർട്സ്ടാക്!'],
+      ['Frohe Weihnachten!', 'Merry Christmas!', 'ക്രിസ്മസ് ആശംസകൾ!', 'ഫ്രോഎ വൈനാഹ്റ്റൻ!'],
+      ['Viel Spaß!', 'Have fun!', 'നന്നായി ആസ്വദിക്കൂ!', 'ഫീൽ ഷ്പാസ്!'],
+      ['Schlaf gut!', 'Sleep well!', 'നന്നായി ഉറങ്ങൂ!', 'ഷ്ലാഫ് ഗൂട്ട്!'],
+    ],
+    dialogue: {
+      title: { en: 'Evening chat with a friend', ml: 'വൈകുന്നേരം ഒരു സുഹൃത്തുമായി' },
+      people: { me: 'You', other: 'Friend' },
+      lines: [
+        ['other', 'Na, wie war dein Tag?', 'So, how was your day?', 'ഓ, ഇന്നത്തെ ദിവസം എങ്ങനെയുണ്ടായിരുന്നു?'],
+        ['me', 'Anstrengend. Ich bin total müde.', 'Exhausting. I’m totally tired.', 'കഠിനമായിരുന്നു. ആകെ ക്ഷീണിച്ചു.'],
+        ['other', 'Das glaube ich. Hast du Hunger? Ich habe gekocht.', 'I believe it. Are you hungry? I’ve cooked.', 'മനസ്സിലാകും. വിശക്കുന്നുണ്ടോ? ഞാൻ പാചകം ചെയ്തിട്ടുണ്ട്.'],
+        ['me', 'Echt? Ja, gern!', 'Really? Yes, please!', 'ശരിക്കും? വേണം, സന്തോഷം!'],
+        ['other', 'Und was machst du am Wochenende?', 'And what are you doing at the weekend?', 'വാരാന്ത്യത്തിൽ എന്ത് ചെയ്യുന്നു?'],
+        ['me', 'Keine Ahnung. Lass uns etwas zusammen machen!', 'No idea. Let’s do something together!', 'അറിയില്ല. നമുക്ക് ഒരുമിച്ച് എന്തെങ്കിലും ചെയ്യാം!'],
+        ['other', 'Gute Idee! Guten Appetit!', 'Good idea! Enjoy your meal!', 'നല്ല ആശയം! നന്നായി കഴിക്കൂ!'],
+      ],
+    },
+    words: [
+      ['müde', 'tired', 'ക്ഷീണിച്ച'],
+      ['der Hunger', 'hunger', 'വിശപ്പ്'],
+      ['der Durst', 'thirst', 'ദാഹം'],
+      ['anstrengend', 'exhausting', 'കഠിനമായ / ക്ഷീണിപ്പിക്കുന്ന'],
+      ['die Ahnung', 'idea / clue', 'ഐഡിയ / ധാരണ'],
+      ['der Spaß', 'fun', 'രസം'],
+      ['gemütlich', 'cosy / comfortable', 'സുഖകരമായ'],
+      ['die Erkältung', 'a cold', 'ജലദോഷം'],
+    ],
+  },
+
+  {
+    id: 'pro',
+    emoji: '🤵',
+    de: 'Professionell kommunizieren',
+    en: 'Professional conversation',
+    ml: 'പ്രൊഫഷണൽ സംഭാഷണം',
+    about: {
+      en: 'Meetings and work talks: ask questions, check understanding, give status, suggest, agree and disagree politely.',
+      ml: 'മീറ്റിംഗുകളും ജോലി ചർച്ചകളും: ചോദ്യം ചോദിക്കാൻ, മനസ്സിലായോ എന്ന് ഉറപ്പാക്കാൻ, സ്റ്റാറ്റസ് പറയാൻ, നിർദ്ദേശിക്കാൻ, മര്യാദയോടെ യോജിക്കാനും വിയോജിക്കാനും.',
+    },
+    phrases: [
+      ['Darf ich kurz etwas sagen?', 'May I say something briefly?', 'ഞാൻ ഒരു കാര്യം ചുരുക്കി പറഞ്ഞോട്ടെ?', 'ഡാർഫ് ഇഷ് കുർട്സ് എറ്റ്വാസ് സാഗൻ?'],
+      ['Ich habe eine Frage zu Punkt drei.', 'I have a question about point three.', 'മൂന്നാം പോയിന്റിനെക്കുറിച്ച് എനിക്ക് ഒരു ചോദ്യമുണ്ട്.', 'ഇഷ് ഹാബെ ഐനെ ഫ്രാഗെ ട്സു പുങ്ക്റ്റ് ദ്രൈ'],
+      ['Habe ich das richtig verstanden?', 'Did I understand that correctly?', 'ഞാൻ അത് ശരിയായി മനസ്സിലാക്കിയോ?', 'ഹാബെ ഇഷ് ദാസ് രിഷ്റ്റിഷ് ഫെർഷ്ടാൻഡൻ?'],
+      ['Können Sie das bitte genauer erklären?', 'Could you explain that in more detail?', 'അത് കുറച്ചുകൂടി വിശദമായി പറയാമോ?', 'ക്യോനൻ സീ ദാസ് ബിറ്റെ ഗെനൗവർ എർക്ലേറൻ?'],
+      ['Was ist der aktuelle Stand?', 'What is the current status?', 'ഇപ്പോഴത്തെ സ്ഥിതി എന്താണ്?', 'വാസ് ഇസ്റ്റ് ഡേർ അക്റ്റുഎലെ ഷ്ടാന്റ്?'],
+      ['Ich schlage vor, dass wir das am Montag besprechen.', 'I suggest that we discuss this on Monday.', 'തിങ്കളാഴ്ച ഇത് ചർച്ച ചെയ്യാമെന്ന് ഞാൻ നിർദ്ദേശിക്കുന്നു.', 'ഇഷ് ഷ്ലാഗെ ഫോർ, ദാസ് വീർ ദാസ് ആം മോൺടാക് ബെഷ്പ്രെഷൻ'],
+      ['Das sehe ich genauso.', 'I see it the same way.', 'ഞാനും അങ്ങനെ തന്നെ കാണുന്നു.', 'ദാസ് സേഎ ഇഷ് ഗെനൗസോ'],
+      ['Da habe ich eine andere Meinung.', 'I have a different opinion on that.', 'ഇക്കാര്യത്തിൽ എനിക്ക് വേറെ അഭിപ്രായമാണ്.', 'ഡാ ഹാബെ ഇഷ് ഐനെ അൻഡെറെ മൈനുങ്', {
+        en: 'Germans disagree quite directly but politely. Always give a reason: “…, weil …”.',
+        ml: 'ജർമ്മൻകാർ നേരിട്ട് എന്നാൽ മര്യാദയോടെ വിയോജിക്കും. എപ്പോഴും കാരണം പറയുക: “…, weil …”.',
+      }],
+      ['Wer ist dafür verantwortlich?', 'Who is responsible for that?', 'അതിന്റെ ഉത്തരവാദിത്തം ആർക്കാണ്?', 'വേർ ഇസ്റ്റ് ഡാഫ്യൂർ ഫെർആന്റ്വോർട്ലിഷ്?'],
+      ['Ich kümmere mich bis Freitag darum.', 'I’ll take care of it by Friday.', 'വെള്ളിയാഴ്ചയ്ക്കുള്ളിൽ ഞാൻ അത് ചെയ്യാം.', 'ഇഷ് ക്യൂമെറെ മിഷ് ബിസ് ഫ്രൈടാക് ഡാറും'],
+      ['Ich melde mich, sobald ich mehr weiß.', 'I’ll get back to you as soon as I know more.', 'കൂടുതൽ അറിഞ്ഞാൽ ഉടനെ ഞാൻ അറിയിക്കാം.', 'ഇഷ് മെൽഡെ മിഷ്, സോബാൾട്ട് ഇഷ് മേർ വൈസ്'],
+      ['Können wir einen Termin für nächste Woche ausmachen?', 'Can we set up a meeting for next week?', 'അടുത്ത ആഴ്ചത്തേക്ക് ഒരു മീറ്റിംഗ് സമയം നിശ്ചയിക്കാമോ?', 'ക്യോനൻ വീർ ഐനൻ ടെർമീൻ ഫ്യൂർ നെക്സ്റ്റെ വോഹെ ഔസ്മാഹൻ?'],
+      ['Entschuldigen Sie die Verspätung.', 'Sorry for the delay.', 'വൈകിയതിൽ ക്ഷമിക്കണം.', 'എന്റ്ഷുൾഡിഗൻ സീ ഡീ ഫെർഷ്പേറ്റുങ്'],
+      ['Vielen Dank für Ihre Hilfe.', 'Thank you very much for your help.', 'നിങ്ങളുടെ സഹായത്തിന് വളരെ നന്ദി.', 'ഫീലെൻ ഡാങ്ക് ഫ്യൂർ ഈറെ ഹിൽഫെ'],
+      ['Könnten Sie mir bitte Feedback geben?', 'Could you give me some feedback, please?', 'എനിക്ക് ഫീഡ്ബാക്ക് തരാമോ?', 'ക്യോന്റൻ സീ മീർ ബിറ്റെ ഫീഡ്ബാക്ക് ഗേബൻ?'],
+      ['Lassen Sie uns kurz zusammenfassen.', 'Let’s briefly summarise.', 'നമുക്ക് ചുരുക്കി പറയാം.', 'ലാസൻ സീ ഉൻസ് കുർട്സ് ട്സുസാമൻ-ഫാസൻ'],
+    ],
+    dialogue: {
+      title: { en: 'Team meeting about a problem', ml: 'ഒരു പ്രശ്നത്തെക്കുറിച്ച് ടീം മീറ്റിംഗ്' },
+      people: { me: 'You', other: 'Ms Becker (team lead)' },
+      lines: [
+        ['other', 'Gut, was ist der aktuelle Stand bei Linie zwei?', 'OK, what is the current status of line two?', 'ശരി, ലൈൻ രണ്ടിന്റെ ഇപ്പോഴത്തെ സ്ഥിതി എന്താണ്?'],
+        ['me', 'Die Anlage läuft wieder, aber die Taktzeit ist noch zu hoch.', 'The line is running again, but the cycle time is still too long.', 'ലൈൻ വീണ്ടും പ്രവർത്തിക്കുന്നു, പക്ഷേ സൈക്കിൾ ടൈം ഇപ്പോഴും കൂടുതലാണ്.'],
+        ['other', 'Woran liegt das?', 'What’s the reason for that?', 'അതിന് കാരണം എന്താണ്?'],
+        ['me', 'Ich glaube, der Greifer ist falsch eingestellt. Ich schlage vor, dass wir ihn am Samstag neu einstellen.', 'I think the gripper is set wrong. I suggest we readjust it on Saturday.', 'ഗ്രിപ്പർ തെറ്റായി സെറ്റ് ചെയ്തിരിക്കുന്നു എന്ന് തോന്നുന്നു. ശനിയാഴ്ച അത് വീണ്ടും സെറ്റ് ചെയ്യാമെന്ന് ഞാൻ നിർദ്ദേശിക്കുന്നു.'],
+        ['other', 'Das sehe ich genauso. Wer ist dafür verantwortlich?', 'I agree. Who is responsible for it?', 'ഞാനും യോജിക്കുന്നു. അതിന്റെ ഉത്തരവാദിത്തം ആർക്ക്?'],
+        ['me', 'Ich kümmere mich darum und melde mich am Montag mit dem Ergebnis.', 'I’ll take care of it and get back to you on Monday with the result.', 'ഞാൻ അത് നോക്കാം, തിങ്കളാഴ്ച ഫലം അറിയിക്കാം.'],
+        ['other', 'Perfekt, vielen Dank. Dann fassen wir kurz zusammen …', 'Perfect, thanks a lot. Then let’s briefly summarise …', 'കൊള്ളാം, വളരെ നന്ദി. എങ്കിൽ നമുക്ക് ചുരുക്കി പറയാം …'],
+      ],
+    },
+    words: [
+      ['der Stand', 'status / state', 'സ്ഥിതി'],
+      ['der Vorschlag', 'suggestion', 'നിർദ്ദേശം'],
+      ['die Lösung', 'solution', 'പരിഹാരം'],
+      ['das Ergebnis', 'result', 'ഫലം'],
+      ['die Verantwortung', 'responsibility', 'ഉത്തരവാദിത്തം'],
+      ['die Tagesordnung', 'agenda', 'അജണ്ട'],
+      ['das Protokoll', 'minutes (of a meeting)', 'മീറ്റിംഗ് മിനിറ്റ്സ്'],
+      ['die Zusammenfassung', 'summary', 'സംഗ്രഹം'],
+    ],
+  },
+
+  {
+    id: 'career',
+    emoji: '📈',
+    de: 'Bewerbung & Karriere',
+    en: 'Job interview & career',
+    ml: 'ജോലി ഇന്റർവ്യൂവും കരിയറും',
+    about: {
+      en: 'Present yourself in interviews and appraisal talks, talk about experience, strengths and your next step.',
+      ml: 'ഇന്റർവ്യൂവിലും അപ്രൈസൽ മീറ്റിംഗിലും സ്വയം അവതരിപ്പിക്കാൻ: പരിചയം, ശക്തികൾ, അടുത്ത ലക്ഷ്യം.',
+    },
+    phrases: [
+      ['Vielen Dank für die Einladung zum Gespräch.', 'Thank you for inviting me to the interview.', 'ഇന്റർവ്യൂവിന് ക്ഷണിച്ചതിന് വളരെ നന്ദി.', 'ഫീലെൻ ഡാങ്ക് ഫ്യൂർ ഡീ ഐൻലാഡുങ് ട്സും ഗെഷ്പ്രേഹ്'],
+      ['Ich habe fünf Jahre Erfahrung in der Instandhaltung.', 'I have five years’ experience in maintenance.', 'മെയിന്റനൻസിൽ എനിക്ക് അഞ്ച് വർഷത്തെ പരിചയമുണ്ട്.', 'ഇഷ് ഹാബെ ഫ്യൂൻഫ് യാരെ എർഫാറുങ് ഇൻ ഡേർ ഇൻഷ്ടാന്റ്-ഹാൾട്ടുങ്'],
+      ['Meine Stärken sind Teamarbeit und Zuverlässigkeit.', 'My strengths are teamwork and reliability.', 'ടീം വർക്കും വിശ്വാസ്യതയുമാണ് എന്റെ ശക്തി.', 'മൈനെ ഷ്ടെർക്കൻ സിന്റ് ടീം-ആർബൈറ്റ് ഉന്റ് ട്സൂഫെർലെസിഷ്കൈറ്റ്', {
+        en: 'Prepare 3 strengths, each with one short real example from your work.',
+        ml: '3 ശക്തികൾ തയ്യാറാക്കുക, ഓരോന്നിനും ജോലിയിൽ നിന്ന് ഒരു ചെറിയ ഉദാഹരണം.',
+      }],
+      ['Ich lerne schnell und arbeite gern im Team.', 'I learn quickly and like working in a team.', 'ഞാൻ വേഗം പഠിക്കും, ടീമിൽ ജോലി ചെയ്യാൻ ഇഷ്ടമാണ്.', 'ഇഷ് ലേർനെ ഷ്നെൽ ഉന്റ് ആർബൈറ്റെ ഗേൺ ഇം ടീം'],
+      ['Warum möchten Sie bei uns arbeiten?', 'Why would you like to work for us?', 'എന്തുകൊണ്ടാണ് ഞങ്ങളോടൊപ്പം ജോലി ചെയ്യാൻ ആഗ്രഹിക്കുന്നത്?', 'വാറും മ്യോഷ്റ്റൻ സീ ബൈ ഉൻസ് ആർബൈറ്റൻ?'],
+      ['Ich möchte mich weiterentwickeln.', 'I’d like to keep developing.', 'എനിക്ക് കൂടുതൽ വളരണം.', 'ഇഷ് മ്യോഷ്റ്റെ മിഷ് വൈറ്റർ-എന്റ്വിക്കെൽൻ'],
+      ['Wie sieht ein typischer Arbeitstag aus?', 'What does a typical working day look like?', 'ഒരു സാധാരണ ജോലി ദിവസം എങ്ങനെയാണ്?', 'വീ സീറ്റ് ഐൻ ട്യൂപിഷർ ആർബൈറ്റ്സ്ടാക് ഔസ്?'],
+      ['Gibt es Weiterbildungsmöglichkeiten?', 'Are there training opportunities?', 'തുടർ പരിശീലന അവസരങ്ങളുണ്ടോ?', 'ഗിപ്റ്റ് എസ് വൈറ്റർബിൽഡുങ്സ്-മ്യോഗ്ലിഷ്കൈറ്റൻ?'],
+      ['Ab wann kann ich anfangen?', 'When can I start?', 'എപ്പോൾ മുതൽ തുടങ്ങാം?', 'ആപ് വാൻ കാൻ ഇഷ് അൻഫാങ്ങൻ?'],
+      ['Meine Kündigungsfrist beträgt einen Monat.', 'My notice period is one month.', 'എന്റെ നോട്ടീസ് പിരീഡ് ഒരു മാസമാണ്.', 'മൈനെ ക്യൂൻഡിഗുങ്സ്-ഫ്രിസ്റ്റ് ബെട്രേക്റ്റ് ഐനൻ മോണാറ്റ്'],
+      ['Ich würde gern mehr Verantwortung übernehmen.', 'I’d like to take on more responsibility.', 'കൂടുതൽ ഉത്തരവാദിത്തം ഏറ്റെടുക്കാൻ ആഗ്രഹമുണ്ട്.', 'ഇഷ് വ്യൂർഡെ ഗേൺ മേർ ഫെർആന്റ്വോർട്ടുങ് യൂബർനേമൻ'],
+      ['Ich hätte gern ein Gespräch über meine Entwicklung.', 'I’d like to talk about my development.', 'എന്റെ വളർച്ചയെക്കുറിച്ച് ഒരു സംഭാഷണം വേണമെന്നുണ്ട്.', 'ഇഷ് ഹെറ്റെ ഗേൺ ഐൻ ഗെഷ്പ്രേഹ് യൂബർ മൈനെ എന്റ്വിക്ലുങ്'],
+      ['Ich habe B1 und lerne gerade für B2.', 'I have B1 and I’m studying for B2 right now.', 'എനിക്ക് B1 ഉണ്ട്, ഇപ്പോൾ B2-നായി പഠിക്കുന്നു.', 'ഇഷ് ഹാബെ ബേ-ഐൻസ് ഉന്റ് ലേർനെ ഗെറാഡെ ഫ്യൂർ ബേ-ട്സ്വൈ'],
+    ],
+    dialogue: {
+      title: { en: 'Job interview', ml: 'ജോലി ഇന്റർവ്യൂ' },
+      people: { me: 'You', other: 'Interviewer' },
+      lines: [
+        ['other', 'Erzählen Sie doch etwas über sich.', 'Tell us something about yourself.', 'നിങ്ങളെക്കുറിച്ച് എന്തെങ്കിലും പറയൂ.'],
+        ['me', 'Gern. Ich komme aus Kerala und habe fünf Jahre Erfahrung in der Instandhaltung.', 'Of course. I’m from Kerala and have five years’ experience in maintenance.', 'തീർച്ചയായും. ഞാൻ കേരളത്തിൽ നിന്നാണ്, മെയിന്റനൻസിൽ അഞ്ച് വർഷത്തെ പരിചയമുണ്ട്.'],
+        ['other', 'Was sind Ihre Stärken?', 'What are your strengths?', 'നിങ്ങളുടെ ശക്തികൾ എന്തൊക്കെയാണ്?'],
+        ['me', 'Ich arbeite gern im Team, bin zuverlässig und lerne schnell.', 'I like working in a team, I’m reliable and I learn quickly.', 'ടീമിൽ ജോലി ചെയ്യാൻ ഇഷ്ടമാണ്, ഞാൻ വിശ്വസ്തനാണ്, വേഗം പഠിക്കും.'],
+        ['other', 'Und wie gut ist Ihr Deutsch?', 'And how good is your German?', 'നിങ്ങളുടെ ജർമ്മൻ എത്രത്തോളം നല്ലതാണ്?'],
+        ['me', 'Ich habe B1 und lerne gerade für B2.', 'I have B1 and I’m studying for B2 right now.', 'എനിക്ക് B1 ഉണ്ട്, ഇപ്പോൾ B2-നായി പഠിക്കുന്നു.'],
+        ['other', 'Sehr gut. Haben Sie Fragen an uns?', 'Very good. Do you have any questions for us?', 'വളരെ നല്ലത്. ഞങ്ങളോട് എന്തെങ്കിലും ചോദിക്കാനുണ്ടോ?'],
+        ['me', 'Ja: Gibt es Weiterbildungsmöglichkeiten?', 'Yes: are there training opportunities?', 'ഉണ്ട്: തുടർ പരിശീലന അവസരങ്ങളുണ്ടോ?'],
+      ],
+    },
+    words: [
+      ['die Bewerbung', 'job application', 'ജോലി അപേക്ഷ'],
+      ['der Lebenslauf', 'CV / résumé', 'ബയോഡാറ്റ'],
+      ['das Vorstellungsgespräch', 'job interview', 'ജോലി ഇന്റർവ്യൂ'],
+      ['die Erfahrung', 'experience', 'പരിചയം'],
+      ['die Stärke', 'strength', 'ശക്തി'],
+      ['die Weiterbildung', 'further training', 'തുടർ പരിശീലനം'],
+      ['die Beförderung', 'promotion', 'സ്ഥാനക്കയറ്റം'],
+      ['zuverlässig', 'reliable', 'വിശ്വസ്തൻ'],
+    ],
+  },
+
 ];
 
 // 🧠 Memory tricks for words (keyed by the German word)
@@ -1135,6 +1306,21 @@ const TRICKS = {
   'die Taktzeit': { en: 'Takt = beat (like music) + Zeit = time → the line’s beat = cycle time.', ml: 'Takt (താളം) + Zeit (സമയം) = ലൈനിന്റെ താളം → സൈക്കിൾ ടൈം.' },
   'der Ausschuss': { en: 'aus (out) + Schuss (shot) = shot out → rejected parts / scrap.', ml: 'aus (പുറത്ത്) + Schuss (എറിയൽ) = പുറത്തേക്ക് എറിഞ്ഞത് → സ്ക്രാപ്പ്.' },
   'quittieren': { en: 'quittieren ≈ “quit” the alarm → acknowledge it.', ml: 'quittieren ≈ അലാറം “ക്വിറ്റ്” ചെയ്യുക → അക്നോളജ് ചെയ്യുക.' },
+  'der Hunger': { en: 'Exactly the same word as English “hunger”!', ml: 'ഇംഗ്ലീഷിലെ “hunger” തന്നെ!' },
+  'der Durst': { en: 'Durst ≈ “thirst” — say them together: thirst-Durst.', ml: 'Durst ≈ “തേഴ്സ്റ്റ്” (thirst) — ദാഹം.' },
+  'müde': { en: 'müde ≈ “moody” — tired people get moody.', ml: 'müde ≈ “മൂഡി” — ക്ഷീണിച്ചാൽ മൂഡ് മാറും.' },
+  'gemütlich': { en: 'Gemüt = mood, soul → gemütlich = cosy, good for the soul. A very German feeling!', ml: 'Gemüt = മനസ്സ് → gemütlich = മനസ്സിന് സുഖം തരുന്ന. ജർമ്മൻകാരുടെ പ്രിയപ്പെട്ട വാക്ക്!' },
+  'die Erkältung': { en: 'kalt = cold → Erkältung = a cold.', ml: 'kalt = തണുപ്പ് → Erkältung = ജലദോഷം.' },
+  'die Lösung': { en: 'lösen = to loosen / solve → the thing that loosens the problem = solution.', ml: 'lösen = അഴിക്കുക / പരിഹരിക്കുക → പ്രശ്നം അഴിക്കുന്നത് = പരിഹാരം.' },
+  'das Ergebnis': { en: 'ergeben = to result in → Ergebnis = result.', ml: 'ergeben = ഫലമായി വരുക → Ergebnis = ഫലം.' },
+  'die Tagesordnung': { en: 'Tages (the day’s) + Ordnung (order) = order of the day → agenda.', ml: 'Tages (ദിവസത്തിന്റെ) + Ordnung (ക്രമം) = അന്നത്തെ ക്രമം → അജണ്ട.' },
+  'der Vorschlag': { en: 'vor (forward) + schlagen (put) = something you put forward → suggestion.', ml: 'vor (മുന്നോട്ട്) + schlagen (വയ്ക്കുക) = മുന്നോട്ട് വയ്ക്കുന്നത് → നിർദ്ദേശം.' },
+  'die Verantwortung': { en: 'Antwort = answer → you must answer for it → responsibility.', ml: 'Antwort = ഉത്തരം → ഉത്തരം പറയേണ്ടത് → ഉത്തരവാദിത്തം (ഉത്തരം + വാദിത്തം — മലയാളത്തിലും അതേ ആശയം!).' },
+  'der Lebenslauf': { en: 'Leben (life) + Lauf (run) = the run of your life → CV (“curriculum vitae” also means “course of life”).', ml: 'Leben (ജീവിതം) + Lauf (ഓട്ടം) = ജീവിതത്തിന്റെ ഓട്ടം → ബയോഡാറ്റ.' },
+  'die Bewerbung': { en: 'werben = to advertise → you advertise yourself → application.', ml: 'werben = പരസ്യം ചെയ്യുക → സ്വയം പരസ്യം ചെയ്യുന്നത് → ജോലി അപേക്ഷ.' },
+  'die Erfahrung': { en: 'fahren = to travel → what you collect travelling through life = experience.', ml: 'fahren = യാത്ര ചെയ്യുക → ജീവിതയാത്രയിൽ നേടുന്നത് = പരിചയം.' },
+  'zuverlässig': { en: 'sich verlassen auf = to rely on → zuverlässig = reliable.', ml: 'sich verlassen auf = ആശ്രയിക്കുക → zuverlässig = ആശ്രയിക്കാവുന്ന.' },
+  'die Beförderung': { en: 'befördern = to carry up → promotion.', ml: 'befördern = മുകളിലേക്ക് കൊണ്ടുപോകുക → സ്ഥാനക്കയറ്റം.' },
 };
 
 export const GENDER_RULES = [
@@ -1166,11 +1352,11 @@ export const allItems = [...allPhrases, ...allWords];
 export const itemById = Object.fromEntries(allItems.map((i) => [i.id, i]));
 
 export const JOBS = [
-  { id: 'factory', emoji: '🏭', en: 'Production / maintenance', ml: 'പ്രൊഡക്ഷൻ / മെയിന്റനൻസ്', topics: ['factory', 'team-chat', 'safety', 'tools', 'work'] },
+  { id: 'factory', emoji: '🏭', en: 'Production / maintenance', ml: 'പ്രൊഡക്ഷൻ / മെയിന്റനൻസ്', topics: ['factory', 'team-chat', 'safety', 'tools', 'pro', 'daily', 'work'] },
   { id: 'nurse', emoji: '🏥', en: 'Nurse / carer', ml: 'നഴ്സ് / കെയർഗിവർ', topics: ['nursing', 'team-chat', 'doctor', 'work'] },
-  { id: 'it', emoji: '💻', en: 'IT / office', ml: 'ഐടി / ഓഫീസ്', topics: ['office-it', 'team-chat', 'work', 'phone'] },
+  { id: 'it', emoji: '💻', en: 'IT / office', ml: 'ഐടി / ഓഫീസ്', topics: ['office-it', 'pro', 'team-chat', 'daily', 'work'] },
   { id: 'student', emoji: '🎓', en: 'Student', ml: 'വിദ്യാർത്ഥി', topics: ['basics', 'office', 'home', 'cafe'] },
-  { id: 'seeker', emoji: '🔎', en: 'Looking for a job', ml: 'ജോലി അന്വേഷിക്കുന്നു', topics: ['basics', 'phone', 'office', 'work'] },
+  { id: 'seeker', emoji: '🔎', en: 'Looking for a job', ml: 'ജോലി അന്വേഷിക്കുന്നു', topics: ['career', 'basics', 'daily', 'phone', 'pro'] },
   { id: 'other', emoji: '🧰', en: 'Other job', ml: 'മറ്റ് ജോലി', topics: ['basics', 'work', 'train', 'shopping'] },
 ];
 
@@ -1185,6 +1371,7 @@ export function mustKnow() {
   const g = (id, a, b) => (scenarioById[id] ? scenarioById[id].phrases.slice(a, b) : []);
   return [
     ...g('basics', 0, 13),
+    ...g('daily', 0, 10),
     ...g('safety', 0, 10),
     ...g('team-chat', 0, 12),
     ...g('factory', 0, 12),
@@ -1192,6 +1379,7 @@ export function mustKnow() {
     ...g('dates', 0, 6),
     ...g('help', 0, 9),
     ...g('doctor', 0, 6),
+    ...g('pro', 0, 8),
   ];
 }
 

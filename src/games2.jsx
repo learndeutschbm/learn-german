@@ -32,7 +32,7 @@ export function DeckPicker({ deck, base }) {
     <label className="field">
       <span>Topic · വിഷയം</span>
       <select value={deck} onChange={(e) => (window.location.hash = `${base}/${e.target.value}`)}>
-        <option value="top">🔥 Must-know (top 80)</option>
+        <option value="top">🔥 Must-know (top 100)</option>
         <option value="all">All topics</option>
         <option value="favs">⭐ My saved ({Object.keys(progress.favs || {}).length})</option>
         {scenarios.map((s) => (
@@ -72,7 +72,7 @@ export function GamesHub() {
       <label className="field">
         <span>Topic · വിഷയം</span>
         <select value={deck} onChange={(e) => setDeck(e.target.value)}>
-          <option value="top">🔥 Must-know (top 80)</option>
+          <option value="top">🔥 Must-know (top 100)</option>
           <option value="all">All topics</option>
           <option value="favs">⭐ My saved ({Object.keys(progress.favs || {}).length})</option>
           {scenarios.map((s) => (

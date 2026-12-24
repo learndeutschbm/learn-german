@@ -369,6 +369,7 @@ export function MemoryGuide() {
         <a className="btn primary" href="#/cards/all">🃏 Start flashcards</a>
         <a className="btn" href="#/listen/all">🎧 Listen & repeat</a>
         <a className="btn" href="#/games">🎮 Memory games</a>
+        <a className="btn" href="#/tricks">💡 10 easy tricks</a>
         <a className="btn" href="#/palace/top">🏰 Memory palace</a>
       </div>
     </>

@@ -12,6 +12,7 @@ import { MyPhrases } from './mine.jsx';
 import { TodayLesson, TodayButton } from './today.jsx';
 import { GamesHub, SentenceBuilder, Blitz, ArtikelGame, MemoryFlip } from './games2.jsx';
 import { MemoryPalace } from './palace.jsx';
+import { EasyTricks } from './tricks.jsx';
 import { LevelBar, StreakWarning, Celebration, useAppBadge, ReminderCard, ThemeToggle, AppearanceCard } from './motivation.jsx';
 import { todayStr, dayIndex, shuffle, sample, greeting, stopSpeaking, germanVoices, ttsSupported, srSupported } from './lib.js';
 
@@ -63,6 +64,7 @@ function Shell() {
   else if (parts[0] === 'mine') page = <MyPhrases />;
   else if (parts[0] === 'today') page = <TodayLesson key={route} />;
   else if (parts[0] === 'games') page = <GamesHub />;
+  else if (parts[0] === 'tricks') page = <EasyTricks />;
   else if (parts[0] === 'build') page = <SentenceBuilder key={route} deck={parts[1] || 'top'} />;
   else if (parts[0] === 'blitz') page = <Blitz key={route} deck={parts[1] || 'top'} />;
   else if (parts[0] === 'artikel') page = <ArtikelGame key={route} />;
@@ -201,7 +203,12 @@ function Home() {
         </div>
       </section>
 
-      <div className="duo">
+      <div className="duo trio">
+        <a className="card duo-card" href="#/tricks">
+          <span className="mode-emoji">💡</span>
+          <b>10 easy tricks</b>
+          <span className="tiny muted" lang="ml">എളുപ്പ സൂത്രങ്ങൾ</span>
+        </a>
         <a className="card duo-card" href="#/games">
           <span className="mode-emoji">🎮</span>
           <b>Memory games</b>
@@ -209,7 +216,7 @@ function Home() {
         </a>
         <a className="card duo-card" href="#/cards/top">
           <span className="mode-emoji">🔥</span>
-          <b>Must-know 80</b>
+          <b>Must-know 100</b>
           <span className="tiny muted" lang="ml">ഏറ്റവും പ്രധാനം</span>
         </a>
       </div>
@@ -226,7 +233,7 @@ function Home() {
       {mine.length > 0 && (
         <>
           <h2 className="section-title">
-            For you {settings.name ? `, ${settings.name}` : ''} <small lang="ml">നിങ്ങൾക്കായി</small>
+            For you{settings.name ? `, ${settings.name}` : ''} <small lang="ml">നിങ്ങൾക്കായി</small>
           </h2>
           <TopicGrid list={mine.map((id) => scenarioById[id])} />
         </>
@@ -358,7 +365,7 @@ function Practice() {
         <span>Topic · വിഷയം</span>
         <select value={deck} onChange={(e) => setDeck(e.target.value)}>
           <option value="all">All topics</option>
-          <option value="top">🔥 Must-know (top 80)</option>
+          <option value="top">🔥 Must-know (top 100)</option>
           <option value="favs">⭐ My saved ({savedCount})</option>
           <option value="mine">✍️ My phrases ({(progress.custom || []).length})</option>
           {scenarios.map((s) => (
