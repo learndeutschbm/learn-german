@@ -95,8 +95,8 @@ export function Course() {
       })}
 
       <div className="card small muted">
-        <b>Honest tip:</b> the app covers grammar and vocabulary up to B2. For the exam you also need real speaking and writing practice — talk with colleagues every day, and write one short message in German daily.
-        <div lang="ml">ആപ്പ് B2 വരെയുള്ള ഗ്രാമറും വാക്കുകളും പഠിപ്പിക്കും. പരീക്ഷയ്ക്ക് ദിവസവും സഹപ്രവർത്തകരോട് സംസാരിക്കുകയും ജർമ്മനിൽ ഒരു ചെറിയ മെസേജ് എഴുതുകയും ചെയ്യൂ.</div>
+        <b>Honest tip:</b> this course covers the main grammar up to B2, but B2 needs far more words than this app has. Also read, listen and speak outside the app: talk with colleagues every day, and write one short message in German daily.
+        <div lang="ml">ഈ കോഴ്സ് B2 വരെയുള്ള പ്രധാന ഗ്രാമർ പഠിപ്പിക്കും, പക്ഷേ B2-ന് ഈ ആപ്പിലുള്ളതിനേക്കാൾ വളരെയധികം വാക്കുകൾ വേണം. ദിവസവും സഹപ്രവർത്തകരോട് സംസാരിക്കുകയും ജർമ്മനിൽ ഒരു ചെറിയ മെസേജ് എഴുതുകയും ചെയ്യൂ.</div>
       </div>
     </>
   );
