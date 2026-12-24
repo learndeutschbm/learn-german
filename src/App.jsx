@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { StoreProvider, useStore, Trans } from './store.jsx';
-import { scenarios, scenarioById, allPhrases, allItems, deckItems } from './data.js';
+import { scenarios, workTopics, lifeTopics, scenarioById, allPhrases, allItems, deckItems } from './data.js';
 import { PhraseCard, WordRow, DialogueView, ProgressBar, PlayButtons, GermanWord, useMic, MicResult } from './components.jsx';
 import { InstallButton, InstallCard } from './install.jsx';
 import { ShareHost, share, appUrl } from './share.jsx';
@@ -121,7 +121,7 @@ function Home() {
   const [query, setQuery] = useState('');
   const g = greeting();
   const mine = myTopicIds(settings);
-  const others = scenarios.filter((s) => !mine.includes(s.id));
+  const rest = (list) => list.filter((s) => !mine.includes(s.id));
   const last = scenarioById[settings.last];
   const fading = fadingCount(progress);
   const today = todayStr();
@@ -240,9 +240,18 @@ function Home() {
       )}
 
       <h2 className="section-title">
-        {mine.length ? 'More topics' : 'Everyday situations'} <small lang="ml">ദൈനംദിന സാഹചര്യങ്ങൾ</small>
+        🏠 Daily life <small lang="ml">ദൈനംദിന ജീവിതം</small>
       </h2>
-      <TopicGrid list={mine.length ? others : scenarios} />
+      <TopicGrid list={rest(lifeTopics)} />
+
+      {rest(workTopics).length > 0 && (
+        <>
+          <h2 className="section-title">
+            💼 {mine.length ? 'More for work' : 'Work life'} <small lang="ml">ജോലി ജീവിതം</small>
+          </h2>
+          <TopicGrid list={rest(workTopics)} />
+        </>
+      )}
 
       <ShareCard />
       <InstallCard />
@@ -304,7 +313,7 @@ function Lesson({ s }) {
           ['phrases', 'Phrases', 'വാക്യങ്ങൾ'],
           ['dialogue', 'Conversation', 'സംഭാഷണം'],
           ['words', 'Words', 'വാക്കുകൾ'],
-        ].map(([id, en, ml]) => (
+        ].filter(([id]) => id !== 'dialogue' || s.dialogue).map(([id, en, ml]) => (
           <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>
             {en}
             <small lang="ml">{ml}</small>
@@ -319,7 +328,7 @@ function Lesson({ s }) {
           ))}
         </div>
       )}
-      {tab === 'dialogue' && <DialogueView dialogue={s.dialogue} />}
+      {tab === 'dialogue' && s.dialogue && <DialogueView dialogue={s.dialogue} />}
       {tab === 'words' && (
         <div className="card list">
           <div className="legend small">

@@ -3,6 +3,8 @@
 // Dialogue line format: [speaker, German, English, Malayalam]  — speaker "me" is the learner.
 // Word format: [German, English, Malayalam]
 
+import { raw2, TRICKS2 } from './data2.js';
+
 const raw = [
   {
     id: 'basics',
@@ -1331,19 +1333,27 @@ export const GENDER_RULES = [
   { en: 'In compound words, the LAST word decides: das Ersatz + das Teil → das Ersatzteil.', ml: 'കൂട്ടുവാക്കുകളിൽ അവസാനത്തെ വാക്ക് തീരുമാനിക്കും: das Teil → das Ersatzteil.' },
 ];
 
-export const scenarios = raw.map((s) => ({
+// Which half of life a topic belongs to (used to group the home screen and menus)
+const WORK_IDS = ['work', 'factory', 'team-chat', 'safety', 'tools', 'pro', 'career', 'nursing', 'office-it'];
+const ALL_TRICKS = { ...TRICKS, ...TRICKS2 };
+
+export const scenarios = [...raw, ...raw2].map((s) => ({
   ...s,
+  cat: s.cat || (WORK_IDS.includes(s.id) ? 'work' : 'life'),
   phrases: s.phrases.map(([de, en, ml, pron, tip], i) => ({
     id: `${s.id}-p${i}`, kind: 'phrase', scenario: s.id, de, en, ml, pron, tip,
   })),
   words: s.words.map(([de, en, ml], i) => ({
-    id: `${s.id}-w${i}`, kind: 'word', scenario: s.id, de, en, ml, trick: TRICKS[de],
+    id: `${s.id}-w${i}`, kind: 'word', scenario: s.id, de, en, ml, trick: ALL_TRICKS[de],
   })),
-  dialogue: {
+  dialogue: s.dialogue && {
     ...s.dialogue,
     lines: s.dialogue.lines.map(([who, de, en, ml]) => ({ who, de, en, ml })),
   },
 }));
+
+export const workTopics = scenarios.filter((s) => s.cat === 'work');
+export const lifeTopics = scenarios.filter((s) => s.cat === 'life');
 
 export const scenarioById = Object.fromEntries(scenarios.map((s) => [s.id, s]));
 export const allPhrases = scenarios.flatMap((s) => s.phrases);
@@ -1352,7 +1362,7 @@ export const allItems = [...allPhrases, ...allWords];
 export const itemById = Object.fromEntries(allItems.map((i) => [i.id, i]));
 
 export const JOBS = [
-  { id: 'factory', emoji: '🏭', en: 'Production / maintenance', ml: 'പ്രൊഡക്ഷൻ / മെയിന്റനൻസ്', topics: ['factory', 'team-chat', 'safety', 'tools', 'pro', 'daily', 'work'] },
+  { id: 'factory', emoji: '🏭', en: 'Production / maintenance', ml: 'പ്രൊഡക്ഷൻ / മെയിന്റനൻസ്', topics: ['factory', 'team-chat', 'machine', 'safety', 'quality', 'shiftwork', 'onboarding', 'tools', 'signs', 'logistics', 'pro', 'work'] },
   { id: 'nurse', emoji: '🏥', en: 'Nurse / carer', ml: 'നഴ്സ് / കെയർഗിവർ', topics: ['nursing', 'team-chat', 'doctor', 'work'] },
   { id: 'it', emoji: '💻', en: 'IT / office', ml: 'ഐടി / ഓഫീസ്', topics: ['office-it', 'pro', 'team-chat', 'daily', 'work'] },
   { id: 'student', emoji: '🎓', en: 'Student', ml: 'വിദ്യാർത്ഥി', topics: ['basics', 'office', 'home', 'cafe'] },
@@ -1366,15 +1376,17 @@ export function searchItems(q, limit = 20) {
   return allItems.filter((i) => [i.de, i.en, i.ml].some((t) => t.toLowerCase().includes(n))).slice(0, limit);
 }
 
-// 🔥 The most important ~80 phrases to learn first
+// 🔥 The most important ~100 phrases to learn first
 export function mustKnow() {
   const g = (id, a, b) => (scenarioById[id] ? scenarioById[id].phrases.slice(a, b) : []);
   return [
     ...g('basics', 0, 13),
+    ...g('core', 0, 8),
     ...g('daily', 0, 10),
     ...g('safety', 0, 10),
     ...g('team-chat', 0, 12),
     ...g('factory', 0, 12),
+    ...g('onboarding', 0, 4),
     ...g('work', 0, 10),
     ...g('dates', 0, 6),
     ...g('help', 0, 9),
