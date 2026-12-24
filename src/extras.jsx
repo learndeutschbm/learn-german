@@ -230,7 +230,7 @@ export function ListenRepeat({ deck }) {
   const [withMeaning, setWithMeaning] = useState(true);
   const [gap, setGap] = useState(1.5);
   const stopRef = useRef(false);
-  const title = deck === 'all' ? 'All topics' : deck === 'favs' ? '⭐ Saved' : `${scenarioById[deck]?.emoji} ${scenarioById[deck]?.en}`;
+  const title = deck === 'all' ? 'All topics' : deck === 'top' ? '🔥 Must-know' : deck === 'favs' ? '⭐ Saved' : deck === 'mine' ? '✍️ My phrases' : `${scenarioById[deck]?.emoji} ${scenarioById[deck]?.en}`;
 
   useEffect(() => () => { stopRef.current = true; stopSpeaking(); }, []);
 
@@ -334,6 +334,10 @@ const TIPS = [
   ['📍', 'Connect phrases to places', 'Learn train phrases on the train, machine phrases near the machine. Your brain links the words to the place and recalls them there.', 'ട്രെയിൻ വാക്യങ്ങൾ ട്രെയിനിലും മെഷീൻ വാക്യങ്ങൾ മെഷീന്റെ അടുത്തും പഠിക്കൂ. സ്ഥലം കാണുമ്പോൾ വാക്കുകൾ ഓർമ്മ വരും.'],
   ['😴', 'Review before sleep', 'Your brain saves memories while you sleep. A quick 5-minute review in the evening + a check in the morning works very well.', 'ഉറങ്ങുമ്പോഴാണ് തലച്ചോർ ഓർമ്മകൾ സേവ് ചെയ്യുന്നത്. രാത്രി 5 മിനിറ്റ് ആവർത്തനം + രാവിലെ ഒരു ചെക്ക് വളരെ നല്ലതാണ്.'],
   ['👫', 'Teach someone', 'Share a phrase on WhatsApp and explain it to a friend. Explaining is one of the best ways to remember.', 'ഒരു വാക്യം WhatsApp-ൽ ഷെയർ ചെയ്ത് സുഹൃത്തിന് വിശദീകരിക്കൂ. പഠിപ്പിക്കുന്നതാണ് ഓർക്കാനുള്ള നല്ല വഴി.'],
+  ['🏰', 'Memory palace', 'Put each new phrase at a spot on your daily route (bed, door, bus stop, factory gate, locker…) and imagine a crazy picture there. To recall, walk the route in your head. Try it: Games → Memory palace.', 'ഓരോ പുതിയ വാക്യവും ദിവസേനയുള്ള വഴിയിലെ ഒരു സ്ഥലത്ത് (കട്ടിൽ, വാതിൽ, ബസ് സ്റ്റോപ്പ്, ഗേറ്റ്, ലോക്കർ…) വച്ച് ഒരു വിചിത്ര ചിത്രം സങ്കൽപ്പിക്കൂ. ഓർക്കാൻ മനസ്സിൽ ആ വഴിയിലൂടെ നടക്കൂ. Games → Memory palace.'],
+  ['✋', 'Test yourself — don’t just re-read', 'Trying to remember, even if you fail, builds memory much more than reading again. That’s why every game asks first and shows the answer after.', 'വീണ്ടും വായിക്കുന്നതിനേക്കാൾ ഓർമ്മിച്ചെടുക്കാൻ ശ്രമിക്കുന്നതാണ് (തെറ്റിയാലും) ഓർമ്മ ശക്തിപ്പെടുത്തുന്നത്. അതുകൊണ്ടാണ് കളികൾ ആദ്യം ചോദിക്കുന്നത്.'],
+  ['🔀', 'Mix topics', 'Practising different topics mixed together is harder, but you remember much longer. Use “Must-know” or “All topics” in the games.', 'വിഷയങ്ങൾ കലർത്തി പരിശീലിക്കുന്നത് പ്രയാസമാണ്, പക്ഷേ ഏറെക്കാലം ഓർമ്മയിൽ നിൽക്കും. കളികളിൽ “Must-know” അല്ലെങ്കിൽ “All topics” ഉപയോഗിക്കൂ.'],
+  ['🔤', 'Use word families', 'Learn one root and get many words: fahren (drive) → Fahrer (driver), Fahrkarte (ticket), abfahren (depart), Abfahrt (departure).', 'ഒരു മൂലവാക്ക് പഠിച്ചാൽ പല വാക്കുകൾ കിട്ടും: fahren (ഓടിക്കുക) → Fahrer (ഡ്രൈവർ), Fahrkarte (ടിക്കറ്റ്), abfahren (പുറപ്പെടുക), Abfahrt (പുറപ്പെടൽ).'],
   ['⏱️', 'Little and often', '10 minutes every day is better than 2 hours on Sunday. Keep your 🔥 streak alive.', 'ഞായറാഴ്ച 2 മണിക്കൂറിനേക്കാൾ നല്ലത് ദിവസവും 10 മിനിറ്റാണ്. നിങ്ങളുടെ 🔥 സ്ട്രീക്ക് നിലനിർത്തൂ.'],
 ];
 
@@ -364,6 +368,8 @@ export function MemoryGuide() {
       <div className="cta-row">
         <a className="btn primary" href="#/cards/all">🃏 Start flashcards</a>
         <a className="btn" href="#/listen/all">🎧 Listen & repeat</a>
+        <a className="btn" href="#/games">🎮 Memory games</a>
+        <a className="btn" href="#/palace/top">🏰 Memory palace</a>
       </div>
     </>
   );

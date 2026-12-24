@@ -505,3 +505,58 @@ input[type='range'] { accent-color: var(--accent); }
 .w-ok { background: color-mix(in srgb, var(--good) 20%, transparent); color: var(--good); }
 .w-miss { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); text-decoration: underline wavy; }
 .step-dot { flex: none; line-height: 1; overflow: hidden; padding: 0; }
+
+/* v7: games & palace */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.duo-card { display: flex; flex-direction: column; gap: 2px; margin: 0 0 12px; }
+.games-cta { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
+.game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.game-tile { margin: 0; display: flex; flex-direction: column; gap: 3px; transition: transform 0.1s; }
+.game-tile:active { transform: scale(0.97); }
+.game-emoji { font-size: 2rem; }
+
+.build-line { min-height: 56px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px; margin: 12px 0; border: 2px dashed var(--line); border-radius: 14px; }
+.build-line.ok { border-color: var(--good); border-style: solid; }
+.build-line.no { border-color: var(--bad); border-style: solid; }
+.build-end { font-weight: 800; font-size: 1.1rem; }
+.tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.tile-w { border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow); border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: 1rem; }
+.tile-w.on { background: color-mix(in srgb, var(--accent) 12%, var(--card)); border-color: var(--accent); }
+.tile-w.used { opacity: 0.25; }
+
+.blitz-top { display: flex; justify-content: space-between; align-items: center; margin: 6px 0 10px; font-weight: 800; font-size: 1.2rem; }
+.blitz-time.low { color: var(--bad); animation: pulse 0.8s infinite; }
+.blitz-card { text-align: center; min-height: 200px; display: flex; flex-direction: column; justify-content: center; gap: 4px; transition: background 0.15s; }
+.blitz-card.ok { background: color-mix(in srgb, var(--good) 18%, var(--card)); }
+.blitz-card.no { background: color-mix(in srgb, var(--bad) 16%, var(--card)); }
+.blitz-eq { font-size: 1.4rem; color: var(--muted); font-weight: 800; }
+.big-btn { padding: 18px 10px; font-size: 1.15rem; }
+
+.artikel-card { text-align: center; padding: 28px 16px; transition: background 0.2s; }
+.artikel-noun { font-size: 2rem; font-weight: 800; letter-spacing: -0.01em; }
+.art-bg-der { background: color-mix(in srgb, var(--der) 12%, var(--card)); }
+.art-bg-die { background: color-mix(in srgb, var(--die) 12%, var(--card)); }
+.art-bg-das { background: color-mix(in srgb, var(--das) 12%, var(--card)); }
+.artikel-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.art-btn { padding: 18px 0; border-radius: 16px; font-size: 1.35rem; font-weight: 900; color: #fff; border: 0; box-shadow: var(--shadow); transition: transform 0.1s, opacity 0.2s; }
+.art-btn:active { transform: scale(0.95); }
+.art-btn-der { background: var(--der); }
+.art-btn-die { background: var(--die); }
+.art-btn-das { background: var(--das); }
+.art-btn.dim { opacity: 0.3; }
+.art-btn.wrong { opacity: 0.5; text-decoration: line-through; }
+.art-btn.correct { box-shadow: 0 0 0 4px var(--gold); }
+
+.flip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.flip-card { aspect-ratio: 3 / 4; border-radius: 14px; border: 1px solid var(--line); background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #000)); color: #fff; font-weight: 700; font-size: 0.82rem; padding: 6px; display: grid; place-items: center; text-align: center; transition: transform 0.25s, background 0.25s; }
+.flip-card.shown { background: var(--card); color: var(--ink); transform: rotateY(360deg); box-shadow: var(--shadow); }
+.flip-card.done { background: color-mix(in srgb, var(--good) 16%, var(--card)); border-color: var(--good); opacity: 0.8; }
+.flip-back { font-size: 1.8rem; }
+
+.route { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; font-size: 1.6rem; margin: 14px 0; }
+.route-step i { font-style: normal; font-size: 0.9rem; color: var(--muted); margin: 0 2px; }
+.palace-card { margin-top: 8px; }
+.palace-place { font-weight: 800; font-size: 1.05rem; margin-bottom: 6px; }
+.palace-big { font-size: 4rem; }
+.imagine { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--gold) 16%, transparent); }
+.imagine .trans { margin-top: 2px; }

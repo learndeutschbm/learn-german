@@ -12,6 +12,8 @@ function deckTitle(deck) {
   if (deck === 'all') return 'All topics';
   if (deck === 'favs') return '⭐ Saved';
   if (deck === 'boost') return '⚡ Fading words';
+  if (deck === 'top') return '🔥 Must-know';
+  if (deck === 'mine') return '✍️ My phrases';
   const s = scenarioById[deck];
   return s ? `${s.emoji} ${s.en}` : 'All topics';
 }

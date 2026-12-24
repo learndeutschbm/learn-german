@@ -10,6 +10,8 @@ import { Course, Unit, LevelTest, CourseCard } from './course.jsx';
 import { NumbersTrainer } from './numbers.jsx';
 import { MyPhrases } from './mine.jsx';
 import { TodayLesson, TodayButton } from './today.jsx';
+import { GamesHub, SentenceBuilder, Blitz, ArtikelGame, MemoryFlip } from './games2.jsx';
+import { MemoryPalace } from './palace.jsx';
 import { LevelBar, StreakWarning, Celebration, useAppBadge, ReminderCard, ThemeToggle, AppearanceCard } from './motivation.jsx';
 import { todayStr, dayIndex, shuffle, sample, greeting, stopSpeaking, germanVoices, ttsSupported, srSupported } from './lib.js';
 
@@ -60,9 +62,15 @@ function Shell() {
   else if (parts[0] === 'numbers') page = <NumbersTrainer />;
   else if (parts[0] === 'mine') page = <MyPhrases />;
   else if (parts[0] === 'today') page = <TodayLesson key={route} />;
+  else if (parts[0] === 'games') page = <GamesHub />;
+  else if (parts[0] === 'build') page = <SentenceBuilder key={route} deck={parts[1] || 'top'} />;
+  else if (parts[0] === 'blitz') page = <Blitz key={route} deck={parts[1] || 'top'} />;
+  else if (parts[0] === 'artikel') page = <ArtikelGame key={route} />;
+  else if (parts[0] === 'flip') page = <MemoryFlip key={route} deck={parts[1] || 'top'} />;
+  else if (parts[0] === 'palace') page = <MemoryPalace key={route} deck={parts[1] || 'top'} />;
   else page = <Home />;
 
-  const tab = ['practice', 'cards', 'quiz', 'listen', 'saved', 'match', 'gap', 'boost', 'mine'].includes(parts[0])
+  const tab = ['practice', 'cards', 'quiz', 'listen', 'saved', 'match', 'gap', 'boost', 'mine', 'games', 'build', 'blitz', 'artikel', 'flip', 'palace'].includes(parts[0])
     ? 'practice'
     : ['course', 'unit', 'test', 'numbers'].includes(parts[0])
     ? 'course'
@@ -193,6 +201,18 @@ function Home() {
         </div>
       </section>
 
+      <div className="duo">
+        <a className="card duo-card" href="#/games">
+          <span className="mode-emoji">🎮</span>
+          <b>Memory games</b>
+          <span className="tiny muted" lang="ml">ഓർമ്മ കളികൾ</span>
+        </a>
+        <a className="card duo-card" href="#/cards/top">
+          <span className="mode-emoji">🔥</span>
+          <b>Must-know 80</b>
+          <span className="tiny muted" lang="ml">ഏറ്റവും പ്രധാനം</span>
+        </a>
+      </div>
       <a className="card memory-link" href="#/memory">
         <span className="mode-emoji">🧠</span>
         <div className="grow">
@@ -338,6 +358,7 @@ function Practice() {
         <span>Topic · വിഷയം</span>
         <select value={deck} onChange={(e) => setDeck(e.target.value)}>
           <option value="all">All topics</option>
+          <option value="top">🔥 Must-know (top 80)</option>
           <option value="favs">⭐ My saved ({savedCount})</option>
           <option value="mine">✍️ My phrases ({(progress.custom || []).length})</option>
           {scenarios.map((s) => (
@@ -348,6 +369,13 @@ function Practice() {
         </select>
       </label>
 
+      <a className="card mode games-cta" href="#/games">
+        <div className="mode-emoji">🎮</div>
+        <div className="grow">
+          <h3>Memory games</h3>
+          <Trans en="Sentence builder, 60-second blitz, der/die/das, memory cards, memory palace and more." ml="വാക്യം ഉണ്ടാക്കൽ, 60 സെക്കൻഡ് ചലഞ്ച്, der/die/das, ഓർമ്മ കാർഡുകൾ, ഓർമ്മ കൊട്ടാരം…" className="small" />
+        </div>
+      </a>
       <a className="card mode" href={`#/cards/${deck}`}>
         <div className="mode-emoji">🃏</div>
         <div className="grow">
@@ -464,7 +492,7 @@ function Flashcards({ deck }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idx, queue, reverse]);
 
-  const title = deck === 'all' ? 'All topics' : `${scenarioById[deck]?.emoji} ${scenarioById[deck]?.en}`;
+  const title = deck === 'all' ? 'All topics' : deck === 'top' ? '🔥 Must-know' : deck === 'favs' ? '⭐ Saved' : deck === 'mine' ? '✍️ My phrases' : `${scenarioById[deck]?.emoji} ${scenarioById[deck]?.en}`;
 
   if (!card) {
     return (
